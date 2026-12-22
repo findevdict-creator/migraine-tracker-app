@@ -1,6 +1,6 @@
 # Phase 41: Premium tiers
 
-Branch: `claude/project-thread-xu1etz`, cut from `40-feat-branding`.
+Branch: `41-feat-premium-tiers`, cut from `40-feat-branding`.
 Not in the original plan: before the first store upload M reviewed what
 the free tier carried and moved four more features behind Premium, keeping
 the doctor report free so the free tier stays worth having. The yearly
