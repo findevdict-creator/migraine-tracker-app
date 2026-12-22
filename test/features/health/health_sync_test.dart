@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:migraine_tracker/app/bootstrap.dart';
 import 'package:migraine_tracker/config/app_config.dart';
 import 'package:migraine_tracker/core/db/app_database.dart';
 import 'package:migraine_tracker/core/db/database_provider.dart';
@@ -14,6 +15,8 @@ import 'package:migraine_tracker/features/health/application/health_sync.dart';
 import 'package:migraine_tracker/features/health/data/health_repository_impl.dart';
 import 'package:migraine_tracker/features/health/data/health_source_impl.dart';
 import 'package:migraine_tracker/features/health/domain/health_entities.dart';
+import 'package:migraine_tracker/features/premium/application/premium_controller.dart';
+import 'package:migraine_tracker/features/premium/domain/premium.dart';
 
 import '../../support/test_database.dart';
 import 'support/health_fakes.dart';
@@ -31,6 +34,9 @@ void main() {
     source = FakeHealthSource();
     container = ProviderContainer(
       overrides: [
+        appConfigProvider.overrideWithValue(
+          const AppConfig(flavor: AppFlavor.dev),
+        ),
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
         healthSourceProvider.overrideWithValue(source),
@@ -248,5 +254,85 @@ void main() {
       await settings().read<bool>(SettingsKeys.healthWriteHeadaches),
       isFalse,
     );
+  });
+
+  group('without Premium', () {
+    const locked = PremiumState(
+      status: PremiumStatus.none,
+      storeAvailable: true,
+    );
+
+    setUp(() {
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          appConfigProvider.overrideWithValue(
+            const AppConfig(flavor: AppFlavor.staging),
+          ),
+          premiumProvider.overrideWithValue(locked),
+          appDatabaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(() => now),
+          healthSourceProvider.overrideWithValue(source),
+        ],
+      );
+    });
+
+    test('nothing can be turned on and nothing is imported', () async {
+      seedSleep();
+      expect(await sync().setConsent(HealthType.sleep, allowed: true), isFalse);
+      expect(source.readRequests, isEmpty);
+      expect((await sync().consent()).any, isFalse);
+      expect(await sync().setWriteHeadaches(enabled: true), isFalse);
+      expect(
+        await settings().read<bool>(SettingsKeys.healthWriteHeadaches),
+        isNot(true),
+      );
+      // Consent left over from a subscription that lapsed imports nothing.
+      await settings().write(SettingsKeys.healthConsent, {'sleep': true});
+      final result = await sync().sync();
+      expect(result.imported, 0);
+      expect(
+        await settings().read<String>(SettingsKeys.healthLastImport),
+        isNull,
+      );
+    });
+
+    test('switching a type off still deletes what was imported', () async {
+      await settings().write(SettingsKeys.healthConsent, {'sleep': true});
+      await container.read(healthRepositoryProvider).insertAll([
+        sample(
+          HealthType.sleep,
+          DateTime(2026, 11, 5, 23),
+          const Duration(hours: 7),
+          420,
+        ),
+      ]);
+      expect(
+        await sync().setConsent(HealthType.sleep, allowed: false),
+        isFalse,
+      );
+      expect((await sync().consent()).any, isFalse);
+      expect(
+        await container
+            .read(healthRepositoryProvider)
+            .ofType(
+              HealthType.sleep,
+              DateTime(2026, 11),
+              DateTime(2026, 11, 7),
+            ),
+        isEmpty,
+      );
+    });
+
+    test('an ended attack is not written back, even with write-back left '
+        'on from before', () async {
+      await settings().write(SettingsKeys.healthWriteHeadaches, true);
+      final id = await container.read(attackStarterProvider).start();
+      final editor = container.read(attackEditorProvider(id).notifier);
+      await container.read(attackEditorProvider(id).future);
+      now = now.add(const Duration(hours: 2));
+      await editor.end();
+      expect(source.headaches, isEmpty);
+    });
   });
 }

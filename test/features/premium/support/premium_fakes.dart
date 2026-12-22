@@ -2,11 +2,18 @@ import 'dart:async';
 
 import 'package:migraine_tracker/features/premium/domain/premium.dart';
 
-/// Plays the store. Purchases succeed unless [failWith] is set.
+/// Plays the store. Purchases succeed unless [failWith] is set. The yearly
+/// plan carries a [trialDays] free trial, as the stores are set up to give
+/// (phase 41); null plays a customer who has used theirs.
 class FakePurchasesGateway implements PurchasesGateway {
-  FakePurchasesGateway({this.current = PremiumStatus.none, this.restorable});
+  FakePurchasesGateway({
+    this.current = PremiumStatus.none,
+    this.restorable,
+    this.trialDays = 7,
+  });
 
   PremiumStatus current;
+  int? trialDays;
 
   /// What a restore finds; null finds nothing.
   PremiumStatus? restorable;
@@ -31,13 +38,14 @@ class FakePurchasesGateway implements PurchasesGateway {
   Stream<PremiumStatus> statusChanges() => _changes.stream;
 
   @override
-  Future<List<PremiumOffer>> offers() async => const [
+  Future<List<PremiumOffer>> offers() async => [
     PremiumOffer(
       id: r'$rc_annual',
       period: PremiumPeriod.annual,
       priceText: r'$19.99',
+      trialDays: trialDays,
     ),
-    PremiumOffer(
+    const PremiumOffer(
       id: r'$rc_monthly',
       period: PremiumPeriod.monthly,
       priceText: r'$2.99',

@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:migraine_tracker/config/app_config.dart';
 import 'package:migraine_tracker/core/db/app_database.dart' hide RiskDay;
 import 'package:migraine_tracker/core/util/clock.dart';
 import 'package:migraine_tracker/features/attack_log/data/attack_repository_impl.dart';
 import 'package:migraine_tracker/features/attack_log/domain/attack_entity.dart';
+import 'package:migraine_tracker/features/premium/data/revenuecat_gateway.dart';
 import 'package:migraine_tracker/features/watch/application/watch_commands.dart';
 import 'package:migraine_tracker/features/watch/data/watch_link.dart';
 import 'package:migraine_tracker/features/weather/data/weather_sources.dart';
@@ -14,6 +16,7 @@ import 'package:watch_protocol/watch_protocol.dart';
 
 import '../../support/pump_app.dart';
 import '../../support/test_database.dart';
+import '../premium/support/premium_fakes.dart';
 import '../weather/support/weather_fakes.dart';
 
 /// Records the states the phone sends and plays back watch payloads.
@@ -58,9 +61,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> pump(WidgetTester tester, FakeWatchLink link) => tester.pumpApp(
+  Future<void> pump(
+    WidgetTester tester,
+    FakeWatchLink link, {
+    FakePurchasesGateway? store,
+  }) => tester.pumpApp(
     database: db,
+    flavor: store == null ? AppFlavor.dev : AppFlavor.staging,
     overrides: [
+      if (store != null) purchasesGatewayProvider.overrideWithValue(store),
       clockProvider.overrideWithValue(() => now),
       watchLinkProvider.overrideWithValue(link),
       locationSourceProvider.overrideWithValue(FakeLocationSource(null)),
@@ -94,6 +103,37 @@ void main() {
     expect(state.labels.keys, containsAll(WatchLabels.keys));
     expect(state.accentColor, isNotNull);
     expect(state.acks, isEmpty);
+  });
+
+  testWidgets('without Premium the watch gets a locked state with no level '
+      'and the lock label; a tap made before it heard still lands and is '
+      'acknowledged; Premium turning on unlocks it at once', (tester) async {
+    final link = FakeWatchLink();
+    final store = FakePurchasesGateway();
+    await pump(tester, link, store: store);
+    await settleUntil(tester, () => link.pushed.isNotEmpty);
+    var state = link.pushed.last;
+    expect(state.locked, isTrue);
+    expect(state.level, isEmpty);
+    expect(state.levelLabel, isEmpty);
+    expect(state.pressure, isEmpty);
+    expect(state.attack, isNull);
+    expect(state.accentColor, isNotNull);
+    expect(state.labels[WatchLabels.locked], startsWith('The watch app '));
+    expect(state.labels.keys, containsAll(WatchLabels.keys));
+
+    final started = now.subtract(const Duration(minutes: 40));
+    link.send([cmd('w1', WatchCommandType.start, started)]);
+    await settleUntil(tester, () => link.pushed.last.acks.contains('w1'));
+    expect((await attacks()).single.isRunning, isTrue);
+    expect(link.pushed.last.locked, isTrue);
+    expect(link.pushed.last.attack, isNull);
+
+    store.push(FakePurchasesGateway.active);
+    await settleUntil(tester, () => !link.pushed.last.locked);
+    state = link.pushed.last;
+    expect(state.levelLabel, isNotEmpty);
+    expect(state.attack, isNotNull);
   });
 
   testWidgets('start, intensity and stop from the watch land at the watch '

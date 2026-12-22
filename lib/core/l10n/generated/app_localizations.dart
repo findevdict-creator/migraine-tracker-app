@@ -1783,6 +1783,12 @@ abstract class AppLocalizations {
   /// **'No health app is available on this device. You can skip this step.'**
   String get onboardingHealthUnavailable;
 
+  /// No description provided for @onboardingHealthPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Health data sync comes with Premium. You can turn it on later under Settings > Health data.'**
+  String get onboardingHealthPremium;
+
   /// No description provided for @onboardingReminderTitle.
   ///
   /// In en, this message translates to:
@@ -3515,6 +3521,12 @@ abstract class AppLocalizations {
   /// **'Open the app on your phone once to connect the watch.'**
   String get watchNoPhone;
 
+  /// No description provided for @watchLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The watch app comes with Premium. Open Settings > Premium on your phone.'**
+  String get watchLocked;
+
   /// No description provided for @routinesTitle.
   ///
   /// In en, this message translates to:
@@ -4484,13 +4496,13 @@ abstract class AppLocalizations {
   /// No description provided for @premiumIntro.
   ///
   /// In en, this message translates to:
-  /// **'Premium adds four extras. Everything else stays free, with no time limit.'**
+  /// **'Premium adds the extras below. Everything else stays free, with no time limit.'**
   String get premiumIntro;
 
   /// No description provided for @premiumFreeNote.
   ///
   /// In en, this message translates to:
-  /// **'Always free: logging attacks and check-ins, the weather feed, the risk level, insights, the medication log and the doctor report.'**
+  /// **'Always free: logging attacks and check-ins, the weather feed, your daily risk level and its top factors, the medication log, the doctor report as PDF and CSV, questionnaires, routines, reminders and the home-screen widget.'**
   String get premiumFreeNote;
 
   /// No description provided for @premiumFeatureShareLink.
@@ -4541,6 +4553,54 @@ abstract class AppLocalizations {
   /// **'An encrypted backup you can restore on a new phone.'**
   String get premiumFeatureBackupHint;
 
+  /// No description provided for @premiumFeatureInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Your factors'**
+  String get premiumFeatureInsights;
+
+  /// No description provided for @premiumFeatureInsightsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Which factors attacks followed in your log, with sample sizes, compared with your usual rate.'**
+  String get premiumFeatureInsightsHint;
+
+  /// No description provided for @premiumFeatureSelfAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'How the risk level has done'**
+  String get premiumFeatureSelfAudit;
+
+  /// No description provided for @premiumFeatureSelfAuditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacks after High days, High days without one, and the trend by month.'**
+  String get premiumFeatureSelfAuditHint;
+
+  /// No description provided for @premiumFeatureHealthSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Health data sync'**
+  String get premiumFeatureHealthSync;
+
+  /// No description provided for @premiumFeatureHealthSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, heart rate, steps and cycle from Apple Health or Health Connect, and attacks written back.'**
+  String get premiumFeatureHealthSyncHint;
+
+  /// No description provided for @premiumFeatureWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch apps'**
+  String get premiumFeatureWatch;
+
+  /// No description provided for @premiumFeatureWatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s level on your Apple Watch or Wear OS watch, and attacks started and ended from your wrist.'**
+  String get premiumFeatureWatchHint;
+
   /// No description provided for @premiumActive.
   ///
   /// In en, this message translates to:
@@ -4582,6 +4642,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{price}'**
   String premiumOfferOther(String price);
+
+  /// No description provided for @premiumOfferTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'{offer}, first {days} days free'**
+  String premiumOfferTrial(String offer, int days);
+
+  /// No description provided for @premiumTrialTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'A free trial becomes a paid subscription when it ends unless you cancel before then.'**
+  String get premiumTrialTerms;
 
   /// No description provided for @premiumRestore.
   ///
@@ -4691,6 +4763,24 @@ abstract class AppLocalizations {
   /// **'You can still restore or delete a backup you already have.'**
   String get premiumLockBackupNote;
 
+  /// No description provided for @premiumLockInsightsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily risk level and its top factors stay free on the risk screen.'**
+  String get premiumLockInsightsNote;
+
+  /// No description provided for @premiumLockAuditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The level shown each day is still recorded, so the full history is here when you subscribe.'**
+  String get premiumLockAuditNote;
+
+  /// No description provided for @premiumLockHealthNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What was already imported stays in your check-ins. Switch a type off to delete it.'**
+  String get premiumLockHealthNote;
+
   /// No description provided for @premiumFactorsLocked.
   ///
   /// In en, this message translates to:
@@ -4700,7 +4790,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPremiumHint.
   ///
   /// In en, this message translates to:
-  /// **'Share link, experiments, extended factors and backup'**
+  /// **'Your factors, health data, watch apps, share link, experiments, extended factors and backup'**
   String get settingsPremiumHint;
 
   /// No description provided for @settingsPremiumActive.

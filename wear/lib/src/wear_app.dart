@@ -50,6 +50,12 @@ class WearHome extends StatelessWidget {
               key: const ValueKey('wear-no-phone'),
               view.label(WatchLabels.noPhone),
             )
+          else if (view.locked)
+            // The phone has no Premium: no level and no controls.
+            _Note(
+              key: const ValueKey('wear-locked'),
+              view.label(WatchLabels.locked),
+            )
           else ...[
             Text(
               state!.levelLabel,
@@ -74,7 +80,9 @@ class WearHome extends StatelessWidget {
             ],
           ],
           const SizedBox(height: 8),
-          if (attack == null)
+          if (view.locked)
+            const SizedBox.shrink()
+          else if (attack == null)
             FilledButton(
               key: const ValueKey('wear-start'),
               onPressed: controller.startAttack,

@@ -1015,6 +1015,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस डिवाइस पर कोई हेल्थ ऐप उपलब्ध नहीं है। आप यह चरण छोड़ सकते हैं।';
 
   @override
+  String get onboardingHealthPremium =>
+      'स्वास्थ्य डेटा सिंक Premium के साथ आता है। आप इसे बाद में सेटिंग > स्वास्थ्य डेटा में चालू कर सकते हैं।';
+
+  @override
   String get onboardingReminderTitle => 'रोज़ का चेक-इन';
 
   @override
@@ -2078,6 +2082,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get watchNoPhone => 'घड़ी जोड़ने के लिए फ़ोन पर एक बार ऐप खोलें।';
 
   @override
+  String get watchLocked =>
+      'घड़ी ऐप Premium के साथ आता है। अपने फ़ोन पर सेटिंग > Premium खोलें।';
+
+  @override
   String get routinesTitle => 'खुद की देखभाल के तरीके';
 
   @override
@@ -2668,11 +2676,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get premiumIntro =>
-      'Premium चार अतिरिक्त सुविधाएँ जोड़ता है। बाकी सब बिना किसी समय-सीमा के मुफ़्त रहता है।';
+      'Premium नीचे दी गई अतिरिक्त सुविधाएँ जोड़ता है। बाकी सब बिना किसी समय-सीमा के मुफ़्त रहता है।';
 
   @override
   String get premiumFreeNote =>
-      'हमेशा मुफ़्त: अटैक और रोज़ की जानकारी दर्ज करना, मौसम, जोखिम स्तर, आपके कारक, दवा का लॉग और डॉक्टर के लिए रिपोर्ट।';
+      'हमेशा मुफ़्त: अटैक और रोज़ की जानकारी दर्ज करना, मौसम, आपका रोज़ का जोखिम स्तर और उसके मुख्य कारक, दवा का लॉग, PDF और CSV में डॉक्टर के लिए रिपोर्ट, प्रश्नावली, रूटीन, रिमाइंडर और होम स्क्रीन विजेट।';
 
   @override
   String get premiumFeatureShareLink => 'डॉक्टर के लिए लिंक';
@@ -2701,6 +2709,34 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get premiumFeatureBackupHint =>
       'एक एन्क्रिप्टेड बैकअप जिसे आप नए फ़ोन पर वापस ला सकते हैं।';
+
+  @override
+  String get premiumFeatureInsights => 'आपके कारक';
+
+  @override
+  String get premiumFeatureInsightsHint =>
+      'आपके लॉग में किन कारकों के बाद अटैक आए, नमूनों की संख्या के साथ, आपकी सामान्य दर से तुलना करके।';
+
+  @override
+  String get premiumFeatureSelfAudit => 'जोखिम स्तर कितना सही रहा';
+
+  @override
+  String get premiumFeatureSelfAuditHint =>
+      'उच्च दिनों के बाद आए अटैक, बिना अटैक वाले उच्च दिन, और महीने के हिसाब से रुझान।';
+
+  @override
+  String get premiumFeatureHealthSync => 'स्वास्थ्य डेटा सिंक';
+
+  @override
+  String get premiumFeatureHealthSyncHint =>
+      'Apple Health या Health Connect से नींद, दिल की धड़कन, कदम और मासिक चक्र, और अटैक वापस लिखे जाते हैं।';
+
+  @override
+  String get premiumFeatureWatch => 'घड़ी ऐप';
+
+  @override
+  String get premiumFeatureWatchHint =>
+      'आपकी Apple Watch या Wear OS घड़ी पर आज का स्तर, और कलाई से अटैक शुरू और खत्म करना।';
 
   @override
   String get premiumActive => 'Premium चालू है।';
@@ -2732,6 +2768,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String premiumOfferOther(String price) {
     return '$price';
   }
+
+  @override
+  String premiumOfferTrial(String offer, int days) {
+    return '$offer, पहले $days दिन मुफ़्त';
+  }
+
+  @override
+  String get premiumTrialTerms =>
+      'मुफ़्त ट्रायल खत्म होने पर सशुल्क सदस्यता बन जाता है, जब तक आप उससे पहले रद्द न करें।';
 
   @override
   String get premiumRestore => 'ख़रीदारी वापस लाएँ';
@@ -2799,10 +2844,23 @@ class AppLocalizationsHi extends AppLocalizations {
       'आप अब भी मौजूदा बैकअप को वापस ला या मिटा सकते हैं।';
 
   @override
+  String get premiumLockInsightsNote =>
+      'आपका रोज़ का जोखिम स्तर और उसके मुख्य कारक जोखिम स्क्रीन पर मुफ़्त रहते हैं।';
+
+  @override
+  String get premiumLockAuditNote =>
+      'हर दिन दिखाया गया स्तर दर्ज होता रहता है, इसलिए सदस्यता लेने पर पूरा इतिहास यहाँ मिलेगा।';
+
+  @override
+  String get premiumLockHealthNote =>
+      'जो पहले से इंपोर्ट हो चुका है वह आपकी रोज़ की जानकारी में रहता है। उसे मिटाने के लिए उस प्रकार को बंद करें।';
+
+  @override
   String get premiumFactorsLocked => 'कण, ओज़ोन और पराग Premium में शामिल हैं।';
 
   @override
-  String get settingsPremiumHint => 'शेयर लिंक, प्रयोग, विस्तृत कारक और बैकअप';
+  String get settingsPremiumHint =>
+      'आपके कारक, स्वास्थ्य डेटा, घड़ी ऐप, शेयर लिंक, प्रयोग, विस्तृत कारक और बैकअप';
 
   @override
   String get settingsPremiumActive => 'चालू';

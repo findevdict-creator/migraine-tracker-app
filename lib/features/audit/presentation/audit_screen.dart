@@ -11,9 +11,13 @@ import 'package:migraine_tracker/features/attack_log/presentation/attack_log_con
 import 'package:migraine_tracker/features/audit/application/self_audit_controller.dart';
 import 'package:migraine_tracker/features/audit/data/functions_audit_gateway.dart';
 import 'package:migraine_tracker/features/audit/domain/self_audit.dart';
+import 'package:migraine_tracker/features/premium/application/premium_controller.dart';
+import 'package:migraine_tracker/features/premium/presentation/premium_lock.dart';
 
 /// Accuracy self-audit (FR-13): how often attacks followed a High day, how
-/// many High days passed without one, and the trend by month.
+/// many High days passed without one, and the trend by month. The counts
+/// need Premium (phase 41); the daily levels are recorded either way, so
+/// subscribing later shows the full history.
 class AuditScreen extends ConsumerWidget {
   const AuditScreen({super.key});
 
@@ -21,8 +25,9 @@ class AuditScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final ready = ref.watch(selfAuditReadyProvider);
+    final allowed = ref.watch(premiumProvider).allows(PremiumFeature.selfAudit);
     final logged = ref.watch(attacksProvider).value?.length ?? 0;
-    final audit = ref.watch(selfAuditProvider);
+    final audit = ready && allowed ? ref.watch(selfAuditProvider) : null;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.auditTitle)),
       body: ListView(
@@ -33,6 +38,11 @@ class AuditScreen extends ConsumerWidget {
             Text(
               l10n.auditNotYet(AppThresholds.attacksBeforeSelfAudit, logged),
               key: const ValueKey('audit-not-yet'),
+            )
+          else if (!allowed)
+            PremiumLockCard(
+              feature: PremiumFeature.selfAudit,
+              note: l10n.premiumLockAuditNote,
             )
           else ...[
             Text(

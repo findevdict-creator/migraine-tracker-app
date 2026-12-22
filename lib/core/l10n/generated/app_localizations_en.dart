@@ -1013,6 +1013,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'No health app is available on this device. You can skip this step.';
 
   @override
+  String get onboardingHealthPremium =>
+      'Health data sync comes with Premium. You can turn it on later under Settings > Health data.';
+
+  @override
   String get onboardingReminderTitle => 'Daily check-in';
 
   @override
@@ -2079,6 +2083,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open the app on your phone once to connect the watch.';
 
   @override
+  String get watchLocked =>
+      'The watch app comes with Premium. Open Settings > Premium on your phone.';
+
+  @override
   String get routinesTitle => 'Self-care routines';
 
   @override
@@ -2673,11 +2681,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumIntro =>
-      'Premium adds four extras. Everything else stays free, with no time limit.';
+      'Premium adds the extras below. Everything else stays free, with no time limit.';
 
   @override
   String get premiumFreeNote =>
-      'Always free: logging attacks and check-ins, the weather feed, the risk level, insights, the medication log and the doctor report.';
+      'Always free: logging attacks and check-ins, the weather feed, your daily risk level and its top factors, the medication log, the doctor report as PDF and CSV, questionnaires, routines, reminders and the home-screen widget.';
 
   @override
   String get premiumFeatureShareLink => 'Clinician share link';
@@ -2706,6 +2714,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get premiumFeatureBackupHint =>
       'An encrypted backup you can restore on a new phone.';
+
+  @override
+  String get premiumFeatureInsights => 'Your factors';
+
+  @override
+  String get premiumFeatureInsightsHint =>
+      'Which factors attacks followed in your log, with sample sizes, compared with your usual rate.';
+
+  @override
+  String get premiumFeatureSelfAudit => 'How the risk level has done';
+
+  @override
+  String get premiumFeatureSelfAuditHint =>
+      'Attacks after High days, High days without one, and the trend by month.';
+
+  @override
+  String get premiumFeatureHealthSync => 'Health data sync';
+
+  @override
+  String get premiumFeatureHealthSyncHint =>
+      'Sleep, heart rate, steps and cycle from Apple Health or Health Connect, and attacks written back.';
+
+  @override
+  String get premiumFeatureWatch => 'Watch apps';
+
+  @override
+  String get premiumFeatureWatchHint =>
+      'Today\'s level on your Apple Watch or Wear OS watch, and attacks started and ended from your wrist.';
 
   @override
   String get premiumActive => 'Premium is on.';
@@ -2737,6 +2773,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String premiumOfferOther(String price) {
     return '$price';
   }
+
+  @override
+  String premiumOfferTrial(String offer, int days) {
+    return '$offer, first $days days free';
+  }
+
+  @override
+  String get premiumTrialTerms =>
+      'A free trial becomes a paid subscription when it ends unless you cancel before then.';
 
   @override
   String get premiumRestore => 'Restore purchases';
@@ -2804,12 +2849,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can still restore or delete a backup you already have.';
 
   @override
+  String get premiumLockInsightsNote =>
+      'Your daily risk level and its top factors stay free on the risk screen.';
+
+  @override
+  String get premiumLockAuditNote =>
+      'The level shown each day is still recorded, so the full history is here when you subscribe.';
+
+  @override
+  String get premiumLockHealthNote =>
+      'What was already imported stays in your check-ins. Switch a type off to delete it.';
+
+  @override
   String get premiumFactorsLocked =>
       'Particulates, ozone and pollen come with Premium.';
 
   @override
   String get settingsPremiumHint =>
-      'Share link, experiments, extended factors and backup';
+      'Your factors, health data, watch apps, share link, experiments, extended factors and backup';
 
   @override
   String get settingsPremiumActive => 'On';
@@ -4013,6 +4070,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '⟦Ñö ĥéáļţĥ áþþ îš áṽáîļáƀļé öñ ţĥîš ðéṽîçé. Ýöû çáñ šķîþ ţĥîš šţéþ. ························⟧';
 
   @override
+  String get onboardingHealthPremium =>
+      '⟦Ĥéáļţĥ ðáţá šýñç çöɱéš ŵîţĥ Þŕéɱîûɱ. Ýöû çáñ ţûŕñ îţ öñ ļáţéŕ ûñðéŕ Šéţţîñĝš > Ĥéáļţĥ ðáţá. ································⟧';
+
+  @override
   String get onboardingReminderTitle => '⟦Ðáîļý çĥéçķ-îñ ·····⟧';
 
   @override
@@ -5097,6 +5158,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '⟦Öþéñ ţĥé áþþ öñ ýöûŕ þĥöñé öñçé ţö çöññéçţ ţĥé ŵáţçĥ. ···················⟧';
 
   @override
+  String get watchLocked =>
+      '⟦Ţĥé ŵáţçĥ áþþ çöɱéš ŵîţĥ Þŕéɱîûɱ. Öþéñ Šéţţîñĝš > Þŕéɱîûɱ öñ ýöûŕ þĥöñé. ··························⟧';
+
+  @override
   String get routinesTitle => '⟦Šéļƒ-çáŕé ŕöûţîñéš ·······⟧';
 
   @override
@@ -5711,11 +5776,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get premiumIntro =>
-      '⟦Þŕéɱîûɱ áððš ƒöûŕ éẋţŕáš. Éṽéŕýţĥîñĝ éļšé šţáýš ƒŕéé, ŵîţĥ ñö ţîɱé ļîɱîţ. ··························⟧';
+      '⟦Þŕéɱîûɱ áððš ţĥé éẋţŕáš ƀéļöŵ. Éṽéŕýţĥîñĝ éļšé šţáýš ƒŕéé, ŵîţĥ ñö ţîɱé ļîɱîţ. ····························⟧';
 
   @override
   String get premiumFreeNote =>
-      '⟦Åļŵáýš ƒŕéé: ļöĝĝîñĝ áţţáçķš áñð çĥéçķ-îñš, ţĥé ŵéáţĥéŕ ƒééð, ţĥé ŕîšķ ļéṽéļ, îñšîĝĥţš, ţĥé ɱéðîçáţîöñ ļöĝ áñð ţĥé ðöçţöŕ ŕéþöŕţ. ········································⟧';
+      '⟦Åļŵáýš ƒŕéé: ļöĝĝîñĝ áţţáçķš áñð çĥéçķ-îñš, ţĥé ŵéáţĥéŕ ƒééð, ýöûŕ ðáîļý ŕîšķ ļéṽéļ áñð îţš ţöþ ƒáçţöŕš, ţĥé ɱéðîçáţîöñ ļöĝ, ţĥé ðöçţöŕ ŕéþöŕţ áš ÞÐƑ áñð ÇŠṼ, ǫûéšţîöññáîŕéš, ŕöûţîñéš, ŕéɱîñðéŕš áñð ţĥé ĥöɱé-šçŕééñ ŵîðĝéţ. ········································⟧';
 
   @override
   String get premiumFeatureShareLink => '⟦Çļîñîçîáñ šĥáŕé ļîñķ ·······⟧';
@@ -5747,6 +5812,35 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '⟦Åñ éñçŕýþţéð ƀáçķûþ ýöû çáñ ŕéšţöŕé öñ á ñéŵ þĥöñé. ··················⟧';
 
   @override
+  String get premiumFeatureInsights => '⟦Ýöûŕ ƒáçţöŕš ·····⟧';
+
+  @override
+  String get premiumFeatureInsightsHint =>
+      '⟦Ŵĥîçĥ ƒáçţöŕš áţţáçķš ƒöļļöŵéð îñ ýöûŕ ļöĝ, ŵîţĥ šáɱþļé šîžéš, çöɱþáŕéð ŵîţĥ ýöûŕ ûšûáļ ŕáţé. ·································⟧';
+
+  @override
+  String get premiumFeatureSelfAudit =>
+      '⟦Ĥöŵ ţĥé ŕîšķ ļéṽéļ ĥáš ðöñé ··········⟧';
+
+  @override
+  String get premiumFeatureSelfAuditHint =>
+      '⟦Åţţáçķš áƒţéŕ Ĥîĝĥ ðáýš, Ĥîĝĥ ðáýš ŵîţĥöûţ öñé, áñð ţĥé ţŕéñð ƀý ɱöñţĥ. ·························⟧';
+
+  @override
+  String get premiumFeatureHealthSync => '⟦Ĥéáļţĥ ðáţá šýñç ······⟧';
+
+  @override
+  String get premiumFeatureHealthSyncHint =>
+      '⟦Šļééþ, ĥéáŕţ ŕáţé, šţéþš áñð çýçļé ƒŕöɱ Åþþļé Ĥéáļţĥ öŕ Ĥéáļţĥ Çöññéçţ, áñð áţţáçķš ŵŕîţţéñ ƀáçķ. ··································⟧';
+
+  @override
+  String get premiumFeatureWatch => '⟦Ŵáţçĥ áþþš ····⟧';
+
+  @override
+  String get premiumFeatureWatchHint =>
+      '⟦Ţöðáý\'š ļéṽéļ öñ ýöûŕ Åþþļé Ŵáţçĥ öŕ Ŵéáŕ ÖŠ ŵáţçĥ, áñð áţţáçķš šţáŕţéð áñð éñðéð ƒŕöɱ ýöûŕ ŵŕîšţ. ···································⟧';
+
+  @override
   String get premiumActive => '⟦Þŕéɱîûɱ îš öñ. ·····⟧';
 
   @override
@@ -5776,6 +5870,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String premiumOfferOther(String price) {
     return '⟦$price ·⟧';
   }
+
+  @override
+  String premiumOfferTrial(String offer, int days) {
+    return '⟦$offer, ƒîŕšţ $days ðáýš ƒŕéé ·······⟧';
+  }
+
+  @override
+  String get premiumTrialTerms =>
+      '⟦Å ƒŕéé ţŕîáļ ƀéçöɱéš á þáîð šûƀšçŕîþţîöñ ŵĥéñ îţ éñðš ûñļéšš ýöû çáñçéļ ƀéƒöŕé ţĥéñ. ······························⟧';
 
   @override
   String get premiumRestore => '⟦Ŕéšţöŕé þûŕçĥášéš ······⟧';
@@ -5846,12 +5949,24 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '⟦Ýöû çáñ šţîļļ ŕéšţöŕé öŕ ðéļéţé á ƀáçķûþ ýöû áļŕéáðý ĥáṽé. ·····················⟧';
 
   @override
+  String get premiumLockInsightsNote =>
+      '⟦Ýöûŕ ðáîļý ŕîšķ ļéṽéļ áñð îţš ţöþ ƒáçţöŕš šţáý ƒŕéé öñ ţĥé ŕîšķ šçŕééñ. ·························⟧';
+
+  @override
+  String get premiumLockAuditNote =>
+      '⟦Ţĥé ļéṽéļ šĥöŵñ éáçĥ ðáý îš šţîļļ ŕéçöŕðéð, šö ţĥé ƒûļļ ĥîšţöŕý îš ĥéŕé ŵĥéñ ýöû šûƀšçŕîƀé. ································⟧';
+
+  @override
+  String get premiumLockHealthNote =>
+      '⟦Ŵĥáţ ŵáš áļŕéáðý îɱþöŕţéð šţáýš îñ ýöûŕ çĥéçķ-îñš. Šŵîţçĥ á ţýþé öƒƒ ţö ðéļéţé îţ. ·····························⟧';
+
+  @override
   String get premiumFactorsLocked =>
       '⟦Þáŕţîçûļáţéš, öžöñé áñð þöļļéñ çöɱé ŵîţĥ Þŕéɱîûɱ. ··················⟧';
 
   @override
   String get settingsPremiumHint =>
-      '⟦Šĥáŕé ļîñķ, éẋþéŕîɱéñţš, éẋţéñðéð ƒáçţöŕš áñð ƀáçķûþ ···················⟧';
+      '⟦Ýöûŕ ƒáçţöŕš, ĥéáļţĥ ðáţá, ŵáţçĥ áþþš, šĥáŕé ļîñķ, éẋþéŕîɱéñţš, éẋţéñðéð ƒáçţöŕš áñð ƀáçķûþ ································⟧';
 
   @override
   String get settingsPremiumActive => '⟦Öñ ·⟧';

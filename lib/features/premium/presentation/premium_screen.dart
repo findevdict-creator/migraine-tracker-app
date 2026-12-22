@@ -136,7 +136,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
           ],
           const SizedBox(height: AppThemeTokens.space4),
           Text(
-            l10n.premiumRenewalTerms,
+            _offersTrial
+                ? '${l10n.premiumTrialTerms} ${l10n.premiumRenewalTerms}'
+                : l10n.premiumRenewalTerms,
             key: const ValueKey('premium-terms'),
             style: context.textStyles.bodySmall,
           ),
@@ -163,6 +165,12 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
       ),
     );
   }
+
+  /// Whether any offer shown carries a free trial, so the terms say what
+  /// happens when it ends.
+  bool get _offersTrial =>
+      ref.watch(premiumOffersProvider).value?.any((o) => o.trialDays != null) ??
+      false;
 
   List<Widget> _offers(AppLocalizations l10n, bool signedOut) {
     final offers = ref.watch(premiumOffersProvider);

@@ -10,7 +10,12 @@ struct ContentView: View {
         let current = store.view
         ScrollView {
             VStack(spacing: 8) {
-                if let state = current.state {
+                if current.locked {
+                    // The phone has no Premium: no level and no controls.
+                    Text(current.label(WatchLabels.locked))
+                        .font(.footnote)
+                        .multilineTextAlignment(.center)
+                } else if let state = current.state {
                     Text(state.levelLabel)
                         .font(.headline)
                         .foregroundStyle(color(state.levelColor) ?? .primary)
@@ -30,7 +35,9 @@ struct ContentView: View {
                         .multilineTextAlignment(.center)
                 }
 
-                if let attack = current.attack {
+                if current.locked {
+                    EmptyView()
+                } else if let attack = current.attack {
                     Text(
                         current.label(WatchLabels.since).replacingOccurrences(
                             of: "{time}",

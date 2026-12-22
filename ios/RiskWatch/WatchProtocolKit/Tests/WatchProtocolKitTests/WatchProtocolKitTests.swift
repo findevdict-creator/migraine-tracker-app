@@ -33,6 +33,22 @@ final class WatchProtocolKitTests: XCTestCase {
         XCTAssertEqual(NSDictionary(dictionary: encoded), NSDictionary(dictionary: json))
     }
 
+    func testLockedIsSentOnlyWhenTrueAndReadAsFalseWhenAbsent() throws {
+        let sentAt = Date(timeIntervalSince1970: 1_762_421_400)
+        let open = WatchState(sentAt: sentAt)
+        XCTAssertFalse(open.locked)
+        XCTAssertNil(open.json["locked"])
+        let locked = WatchState(sentAt: sentAt, locked: true)
+        XCTAssertEqual(locked.json["locked"] as? Bool, true)
+        let back = try XCTUnwrap(WatchState(json: WatchWire.unwrap(try wire(
+            ["v": WatchWire.version, "sentAt": ISODate.format(sentAt), "locked": true]))))
+        XCTAssertTrue(back.locked)
+        XCTAssertTrue(WatchView(state: back, queue: CommandQueue()).locked)
+        XCTAssertEqual(back.labels.isEmpty, true)
+        let absent = try XCTUnwrap(WatchState(json: ["sentAt": ISODate.format(sentAt)]))
+        XCTAssertFalse(absent.locked)
+    }
+
     func testCommandsFixtureDecodesAndReencodes() throws {
         let json = try fixture("commands.json")
         let commands = WatchCommand.batch(from: json)

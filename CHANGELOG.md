@@ -6,6 +6,10 @@ release time.
 
 ## [Unreleased]
 
+### Changed
+
+- Premium now also covers Your factors (the per-factor lists), the accuracy self-audit, Apple Health and Health Connect sync, and the Wear OS and Apple Watch apps. The daily risk level with its top factors, the doctor report as PDF and CSV, the home-screen widget and everything else stay free with no time limit. Each lock keeps what the person already has: imported health data stays and can still be deleted, the audit history keeps recording, and a locked watch says so instead of showing a stale level. The yearly plan shows the store's 7-day free trial when it offers one (41).
+
 ## [1.0.0]
 
 First store release: everything below, built across phases 01 to 40. The

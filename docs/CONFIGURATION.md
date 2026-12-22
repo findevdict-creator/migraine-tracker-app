@@ -138,6 +138,11 @@ commercial key (used only by the cache function), RevenueCat keys.
       with a monthly and a yearly product (FR-27 targets about $2.99 and
       $19.99). On iOS, add the In-App Purchase capability in Xcode and
       sign the Paid Apps agreement.
+    - Free trial (phase 41): on the yearly product add a 7-day free
+      introductory offer in App Store Connect and a 7-day free trial
+      offer on the yearly base plan in Play Console. RevenueCat reads
+      both; the paywall shows the trial only when the store offers it to
+      that customer.
     - RevenueCat: create a project with both apps, an entitlement named
       `premium` attached to both products, and a current offering with
       the monthly and yearly packages. Put the public SDK keys in

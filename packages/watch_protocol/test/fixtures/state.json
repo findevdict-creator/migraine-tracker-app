@@ -18,7 +18,8 @@
     "intensity": "Intensity",
     "since": "Since {time}",
     "pending": "Saved on the watch. Sends when your phone is near.",
-    "noPhone": "Open the app on your phone once to connect the watch."
+    "noPhone": "Open the app on your phone once to connect the watch.",
+    "locked": "The watch app comes with Premium. Open Settings > Premium on your phone."
   },
   "acks": ["w1", "w2"]
 }

@@ -1021,6 +1021,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune app santé n\'est disponible sur cet appareil. Vous pouvez passer cette étape.';
 
   @override
+  String get onboardingHealthPremium =>
+      'La synchronisation des données de santé fait partie de Premium. Vous pourrez l\'activer plus tard dans Réglages > Données de santé.';
+
+  @override
   String get onboardingReminderTitle => 'Bilan du jour';
 
   @override
@@ -2092,6 +2096,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ouvrez l\'app une fois sur votre téléphone pour connecter la montre.';
 
   @override
+  String get watchLocked =>
+      'L\'app montre fait partie de Premium. Ouvrez Réglages > Premium sur votre téléphone.';
+
+  @override
   String get routinesTitle => 'Routines de soin de soi';
 
   @override
@@ -2697,11 +2705,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumIntro =>
-      'Premium ajoute quatre extras. Tout le reste reste gratuit, sans limite de durée.';
+      'Premium ajoute les extras ci-dessous. Tout le reste reste gratuit, sans limite de durée.';
 
   @override
   String get premiumFreeNote =>
-      'Toujours gratuit : noter les crises et le suivi quotidien, la météo, le niveau de risque, vos facteurs, le journal des médicaments et le rapport pour le médecin.';
+      'Toujours gratuit : noter les crises et le suivi quotidien, la météo, votre niveau de risque du jour avec ses principaux facteurs, le journal des médicaments, le rapport pour le médecin en PDF et CSV, les questionnaires, les routines, les rappels et le widget de l\'écran d\'accueil.';
 
   @override
   String get premiumFeatureShareLink => 'Lien pour votre médecin';
@@ -2733,6 +2741,35 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une sauvegarde chiffrée que vous pouvez restaurer sur un nouveau téléphone.';
 
   @override
+  String get premiumFeatureInsights => 'Vos facteurs';
+
+  @override
+  String get premiumFeatureInsightsHint =>
+      'Quels facteurs ont été suivis de crises dans votre journal, avec la taille des échantillons, par rapport à votre taux habituel.';
+
+  @override
+  String get premiumFeatureSelfAudit =>
+      'Comment le niveau de risque s\'en est sorti';
+
+  @override
+  String get premiumFeatureSelfAuditHint =>
+      'Crises après des jours Élevé, jours Élevé sans crise et la tendance par mois.';
+
+  @override
+  String get premiumFeatureHealthSync => 'Synchronisation des données de santé';
+
+  @override
+  String get premiumFeatureHealthSyncHint =>
+      'Sommeil, fréquence cardiaque, pas et cycle depuis Apple Santé ou Health Connect, et crises réécrites.';
+
+  @override
+  String get premiumFeatureWatch => 'Apps montre';
+
+  @override
+  String get premiumFeatureWatchHint =>
+      'Le niveau du jour sur votre Apple Watch ou montre Wear OS, et des crises démarrées et terminées depuis le poignet.';
+
+  @override
   String get premiumActive => 'Premium est actif.';
 
   @override
@@ -2762,6 +2799,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String premiumOfferOther(String price) {
     return '$price';
   }
+
+  @override
+  String premiumOfferTrial(String offer, int days) {
+    return '$offer, les $days premiers jours gratuits';
+  }
+
+  @override
+  String get premiumTrialTerms =>
+      'Un essai gratuit devient un abonnement payant à sa fin, sauf résiliation avant.';
 
   @override
   String get premiumRestore => 'Restaurer les achats';
@@ -2831,12 +2877,24 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous pouvez toujours restaurer ou supprimer une sauvegarde existante.';
 
   @override
+  String get premiumLockInsightsNote =>
+      'Votre niveau de risque du jour et ses principaux facteurs restent gratuits sur l\'écran du risque.';
+
+  @override
+  String get premiumLockAuditNote =>
+      'Le niveau affiché chaque jour reste enregistré, donc tout l\'historique sera ici quand vous vous abonnerez.';
+
+  @override
+  String get premiumLockHealthNote =>
+      'Ce qui a déjà été importé reste dans votre suivi quotidien. Désactivez un type pour le supprimer.';
+
+  @override
   String get premiumFactorsLocked =>
       'Les particules, l\'ozone et les pollens font partie de Premium.';
 
   @override
   String get settingsPremiumHint =>
-      'Lien de partage, expériences, facteurs étendus et sauvegarde';
+      'Vos facteurs, données de santé, apps montre, lien de partage, expériences, facteurs étendus et sauvegarde';
 
   @override
   String get settingsPremiumActive => 'Actif';

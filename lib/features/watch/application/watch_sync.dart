@@ -9,6 +9,7 @@ import 'package:migraine_tracker/core/units/units.dart';
 import 'package:migraine_tracker/core/util/clock.dart';
 import 'package:migraine_tracker/features/attack_log/data/attack_repository_impl.dart';
 import 'package:migraine_tracker/features/home_widget/domain/widget_snapshot.dart';
+import 'package:migraine_tracker/features/premium/application/premium_controller.dart';
 import 'package:migraine_tracker/features/watch/data/watch_link.dart';
 import 'package:risk_model/risk_model.dart';
 import 'package:watch_protocol/watch_protocol.dart';
@@ -17,6 +18,11 @@ final watchSyncProvider = Provider<WatchSync>(WatchSync.new);
 
 /// Builds the state the watch shows from the same snapshot as the home
 /// widget, plus the running attack and the acknowledged command ids.
+///
+/// The watch apps need Premium (phase 41). Without it the phone still
+/// sends a state, so the watch learns it is locked and says so instead of
+/// showing a stale level, but the state carries no level, factors,
+/// pressure or attack.
 class WatchSync {
   WatchSync(this._ref);
 
@@ -42,9 +48,18 @@ class WatchSync {
     Locale locale, {
     Units units = const Units(),
   }) async {
+    final ledger = await _ref.read(watchLedgerStoreProvider).read();
+    if (!_ref.read(premiumProvider).allows(PremiumFeature.watch)) {
+      return WatchState(
+        sentAt: _ref.read(clockProvider)().toUtc(),
+        accentColor: AppThemeTokens.seed.toARGB32(),
+        labels: watchLabels(l10n),
+        acks: ledger.acks,
+        locked: true,
+      );
+    }
     final text = snapshot.render(l10n, locale: locale.toString(), units: units);
     final running = await _ref.read(attackRepositoryProvider).running();
-    final ledger = await _ref.read(watchLedgerStoreProvider).read();
     final level = snapshot.level;
     return WatchState(
       sentAt: _ref.read(clockProvider)().toUtc(),
@@ -75,6 +90,7 @@ class WatchSync {
     WatchLabels.since: l10n.watchSince('{time}'),
     WatchLabels.pending: l10n.watchPending,
     WatchLabels.noPhone: l10n.watchNoPhone,
+    WatchLabels.locked: l10n.watchLocked,
   };
 
   static Color _darkColor(RiskLevel level) => switch (level) {

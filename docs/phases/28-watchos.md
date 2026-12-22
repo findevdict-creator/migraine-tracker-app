@@ -2,6 +2,8 @@
 
 Branch: `28-feat-watchos`, cut from `27-feat-wear-os`.
 Requirement IDs: FR-16 (watchOS).
+Since phase 41 this feature needs Premium; see
+`docs/phases/41-premium-tiers.md` for the lock and what stays free.
 
 ## What was done
 

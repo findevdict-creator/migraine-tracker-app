@@ -20,6 +20,9 @@ abstract final class WatchLabels {
   /// Shown before the phone has ever sent a state.
   static const String noPhone = 'noPhone';
 
+  /// Shown when the phone has no Premium (`WatchState.locked`).
+  static const String locked = 'locked';
+
   /// Every key, for completeness checks.
   static const List<String> keys = [
     start,
@@ -28,6 +31,7 @@ abstract final class WatchLabels {
     since,
     pending,
     noPhone,
+    locked,
   ];
 
   /// English labels for a watch that has not heard from the phone yet.
@@ -38,6 +42,9 @@ abstract final class WatchLabels {
     since: 'Since {time}',
     pending: 'Saved on the watch. Sends when your phone is near.',
     noPhone: 'Open the app on your phone once to connect the watch.',
+    locked:
+        'The watch app comes with Premium. Open Settings > Premium on '
+        'your phone.',
   };
 
   /// [labels] with fallbacks filled in for missing keys.

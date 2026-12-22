@@ -6,6 +6,8 @@ rate, HRV, steps and menstrual flow; per-type consent with plain-language
 reasons; Health Connect history permission; headache events written to the
 store on opt-in; check-in pre-fill with source icons). Privacy NFR: raw
 samples never leave the device.
+Since phase 41 this feature needs Premium; see
+`docs/phases/41-premium-tiers.md` for the lock and what stays free.
 
 ## What was done
 

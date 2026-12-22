@@ -9,6 +9,7 @@ class PremiumOffer {
     required this.id,
     required this.period,
     required this.priceText,
+    this.trialDays,
   });
 
   final String id;
@@ -16,6 +17,10 @@ class PremiumOffer {
 
   /// Localized price from the store, for example "$2.99".
   final String priceText;
+
+  /// Length of the free trial the store offers this person before the
+  /// first charge, in days; null when there is none or they have used it.
+  final int? trialDays;
 }
 
 /// What the store says about this person's subscription.

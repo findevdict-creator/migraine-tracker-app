@@ -2,6 +2,8 @@
 
 Branch: `36-feat-accuracy-self-audit`, cut from `35-feat-premium`.
 Requirement IDs: FR-13.
+Since phase 41 this feature needs Premium; see
+`docs/phases/41-premium-tiers.md` for the lock and what stays free.
 
 ## What was done
 

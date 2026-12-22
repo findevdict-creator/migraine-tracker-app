@@ -33,6 +33,7 @@ public struct WatchView: Equatable {
     }
 
     public var hasPhone: Bool { state != nil }
+    public var locked: Bool { state?.locked ?? false }
     public var running: Bool { attack != nil }
 
     public func label(_ key: String) -> String {

@@ -8,7 +8,11 @@ Requirement IDs: FR-27.
 ### What is free and what is Premium
 
 FR-27 splits the app in two, and `AppPremium.features` in
-`lib/config/app_config.dart` is the only list of what Premium covers:
+`lib/config/app_config.dart` is the only list of what Premium covers.
+Phase 41 widened the Premium side to eight features (your factors, the
+self-audit, health sync and the watch apps) and added a free trial on the
+yearly plan; `docs/phases/41-premium-tiers.md` has the current table. As
+of this phase:
 
 | Always free, never time-limited | Premium |
 | ------------------------------- | ------- |

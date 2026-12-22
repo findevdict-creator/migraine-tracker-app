@@ -58,6 +58,7 @@ class WatchState {
     this.attack,
     this.labels = const {},
     this.acks = const [],
+    this.locked = false,
   });
 
   /// When the phone built it.
@@ -93,6 +94,11 @@ class WatchState {
   /// Ids of the most recent commands the phone applied.
   final List<String> acks;
 
+  /// True when the phone has no Premium, which the watch app needs. The
+  /// watch then shows `WatchLabels.locked` instead of the level and the
+  /// attack controls. Older phones never send the key, so it reads false.
+  final bool locked;
+
   /// Wire form.
   Map<String, Object?> toJson() => {
     'sentAt': sentAt.toUtc().toIso8601String(),
@@ -106,6 +112,7 @@ class WatchState {
     if (attack != null) 'attack': attack!.toJson(),
     'labels': labels,
     'acks': acks,
+    if (locked) 'locked': true,
   };
 
   /// Parses the wire form; null when malformed.
@@ -137,6 +144,7 @@ class WatchState {
             }
           : const {},
       acks: acks is List ? acks.whereType<String>().toList() : const [],
+      locked: json['locked'] == true,
     );
   }
 }

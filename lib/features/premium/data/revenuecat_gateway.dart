@@ -75,6 +75,7 @@ class RevenueCatGateway implements PurchasesGateway {
             _ => PremiumPeriod.other,
           },
           priceText: p.storeProduct.priceString,
+          trialDays: trialDaysOf(p.storeProduct),
         ),
     ];
   });
@@ -110,6 +111,27 @@ class RevenueCatGateway implements PurchasesGateway {
       throw PurchaseException(errorFor(PurchasesErrorHelper.getErrorCode(e)));
     }
   }
+
+  /// The free trial the store offers on [product], in days, or null. Play
+  /// reports it as the free phase of the default subscription option; the
+  /// App Store as an introductory price of zero. Both stores drop the
+  /// offer for a customer who has used one, so the paywall never promises
+  /// a trial the store will not give.
+  static int? trialDaysOf(StoreProduct product) {
+    final free = product.defaultOption?.freePhase?.billingPeriod;
+    if (free != null) return _days(free.unit, free.value);
+    final intro = product.introductoryPrice;
+    if (intro == null || intro.price != 0) return null;
+    return _days(intro.periodUnit, intro.periodNumberOfUnits * intro.cycles);
+  }
+
+  static int? _days(PeriodUnit unit, int count) => switch (unit) {
+    PeriodUnit.day => count,
+    PeriodUnit.week => count * 7,
+    PeriodUnit.month => count * 30,
+    PeriodUnit.year => count * 365,
+    PeriodUnit.unknown => null,
+  };
 
   static PremiumStatus statusOf(CustomerInfo info) {
     final entitlement = info.entitlements.active[AppPremium.entitlementId];
