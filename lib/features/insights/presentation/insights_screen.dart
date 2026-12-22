@@ -9,17 +9,22 @@ import 'package:migraine_tracker/core/units/units.dart';
 import 'package:migraine_tracker/core/widgets/widgets.dart';
 import 'package:migraine_tracker/features/insights/application/insights_controller.dart';
 import 'package:migraine_tracker/features/insights/domain/factor_insight.dart';
+import 'package:migraine_tracker/features/premium/application/premium_controller.dart';
+import 'package:migraine_tracker/features/premium/presentation/premium_lock.dart';
 import 'package:migraine_tracker/features/risk/presentation/risk_text.dart';
 
 /// FR-11: four lists, one per bucket, with the same layout for "more
 /// attacks followed" and "fewer attacks followed". Each row carries its
-/// sample sizes so the person can judge the evidence.
+/// sample sizes so the person can judge the evidence. The lists need
+/// Premium (phase 41); the method page and the risk screen's daily level
+/// with its top factors stay free.
 class InsightsScreen extends ConsumerWidget {
   const InsightsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final allowed = ref.watch(premiumProvider).allows(PremiumFeature.insights);
     final insights = ref.watch(factorInsightsProvider).value ?? const [];
     final learned = ref.watch(hasLearnedProvider);
     List<FactorInsight> bucket(InsightBucket b) =>
@@ -30,44 +35,52 @@ class InsightsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppThemeTokens.space4),
         children: [
           Text(l10n.insightsIntro, style: context.textStyles.bodyMedium),
-          if (!learned)
-            Padding(
-              padding: const EdgeInsets.only(top: AppThemeTokens.space2),
-              child: Text(
-                l10n.insightsNoRunYet,
-                key: const ValueKey('insights-no-run'),
-                style: context.textStyles.bodyMedium,
-              ),
+          if (!allowed) ...[
+            const SizedBox(height: AppThemeTokens.space3),
+            PremiumLockCard(
+              feature: PremiumFeature.insights,
+              note: l10n.premiumLockInsightsNote,
             ),
-          const SizedBox(height: AppThemeTokens.space3),
-          _Bucket(
-            keyName: 'trigger',
-            title: l10n.insightsTriggers,
-            icon: Icons.trending_up,
-            color: context.appColors.riskHigh,
-            items: bucket(InsightBucket.trigger),
-          ),
-          _Bucket(
-            keyName: 'protector',
-            title: l10n.insightsProtectors,
-            icon: Icons.trending_down,
-            color: context.appColors.riskLow,
-            items: bucket(InsightBucket.protector),
-          ),
-          _Bucket(
-            keyName: 'neutral',
-            title: l10n.insightsNeutral,
-            icon: Icons.trending_flat,
-            color: context.theme.colorScheme.onSurfaceVariant,
-            items: bucket(InsightBucket.neutral),
-          ),
-          _Bucket(
-            keyName: 'not-enough',
-            title: l10n.insightsNotEnough,
-            icon: Icons.hourglass_empty,
-            color: context.theme.colorScheme.onSurfaceVariant,
-            items: bucket(InsightBucket.notEnoughData),
-          ),
+          ] else ...[
+            if (!learned)
+              Padding(
+                padding: const EdgeInsets.only(top: AppThemeTokens.space2),
+                child: Text(
+                  l10n.insightsNoRunYet,
+                  key: const ValueKey('insights-no-run'),
+                  style: context.textStyles.bodyMedium,
+                ),
+              ),
+            const SizedBox(height: AppThemeTokens.space3),
+            _Bucket(
+              keyName: 'trigger',
+              title: l10n.insightsTriggers,
+              icon: Icons.trending_up,
+              color: context.appColors.riskHigh,
+              items: bucket(InsightBucket.trigger),
+            ),
+            _Bucket(
+              keyName: 'protector',
+              title: l10n.insightsProtectors,
+              icon: Icons.trending_down,
+              color: context.appColors.riskLow,
+              items: bucket(InsightBucket.protector),
+            ),
+            _Bucket(
+              keyName: 'neutral',
+              title: l10n.insightsNeutral,
+              icon: Icons.trending_flat,
+              color: context.theme.colorScheme.onSurfaceVariant,
+              items: bucket(InsightBucket.neutral),
+            ),
+            _Bucket(
+              keyName: 'not-enough',
+              title: l10n.insightsNotEnough,
+              icon: Icons.hourglass_empty,
+              color: context.theme.colorScheme.onSurfaceVariant,
+              items: bucket(InsightBucket.notEnoughData),
+            ),
+          ],
           TextButton.icon(
             key: const ValueKey('insights-method'),
             onPressed: () => context.push(AppRoutes.insightsMethod),

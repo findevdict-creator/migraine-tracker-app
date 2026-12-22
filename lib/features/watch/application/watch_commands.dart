@@ -15,6 +15,11 @@ final watchCommandHandlerProvider = Provider<WatchCommandHandler>(
 /// Applies the watch's start, stop and intensity commands to the attack
 /// log, each id once, at the time it was made on the watch, then sends the
 /// watch a fresh state that acknowledges them.
+///
+/// Commands are applied with or without Premium: a locked watch shows no
+/// controls, so anything that still arrives was tapped while Premium was
+/// on, or before the watch heard that it had lapsed, and an attack the
+/// person logged is theirs to keep.
 class WatchCommandHandler {
   WatchCommandHandler(this._ref);
 

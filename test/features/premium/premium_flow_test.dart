@@ -94,6 +94,9 @@ void main() {
 
   Future<void> tapKey(WidgetTester tester, String key) async {
     await tester.scrollToKey(key);
+    // A tile the list has built ahead of the viewport is found but not yet
+    // on screen, and a tap there lands on nothing.
+    await tester.ensureVisible(find.byKey(ValueKey(key)));
     await tester.tap(find.byKey(ValueKey(key)));
     await tester.pumpAndSettle();
   }
@@ -114,9 +117,11 @@ void main() {
       AppRoutes.medications,
       AppRoutes.environment,
       AppRoutes.risk,
-      AppRoutes.insights,
+      AppRoutes.insightsMethod,
       AppRoutes.report,
       AppRoutes.questionnaires,
+      AppRoutes.routines,
+      AppRoutes.notifications,
     ]) {
       unawaitedPush(router, route);
       await settle(tester);
@@ -134,15 +139,17 @@ void main() {
     await openSettingsTile(tester, 'settings-premium');
     expect(find.byType(PremiumScreen), findsOneWidget);
     for (final f in AppPremium.features) {
+      await tester.scrollToKey('premium-feature-${f.name}');
       expect(shown('premium-feature-${f.name}'), isTrue);
     }
+    await tester.scrollToKey('premium-free-note');
     expect(shown('premium-free-note'), isTrue);
     await tester.scrollToKey(r'premium-offer-$rc_monthly');
-    expect(find.text(r'Yearly, $19.99'), findsOneWidget);
+    expect(find.text(r'Yearly, $19.99, first 7 days free'), findsOneWidget);
     expect(find.text(r'Monthly, $2.99'), findsOneWidget);
     expect(shown('premium-account-tip'), isTrue);
     await tester.scrollToKey('premium-terms');
-    expect(shown('premium-terms'), isTrue);
+    expect(textOf(tester, 'premium-terms'), startsWith('A free trial '));
 
     await tapKey(tester, r'premium-offer-$rc_annual');
     expect(store.bought, [r'$rc_annual']);
@@ -197,6 +204,49 @@ void main() {
     await tapKey(tester, 'premium-lock-open-shareLink');
     expect(find.byType(PremiumScreen), findsOneWidget);
     expect(shown('share-link-sheet'), isFalse);
+  });
+
+  testWidgets('a customer who has used the trial sees the plain yearly '
+      'price and no trial terms', (tester) async {
+    await pump(tester, store: FakePurchasesGateway(trialDays: null));
+    await openSettingsTile(tester, 'settings-premium');
+    await tester.scrollToKey(r'premium-offer-$rc_annual');
+    expect(find.text(r'Yearly, $19.99'), findsOneWidget);
+    await tester.scrollToKey('premium-terms');
+    expect(textOf(tester, 'premium-terms'), startsWith('Subscriptions '));
+  });
+
+  testWidgets('locked: your factors and health data show the lock in place '
+      'of the lists and the switches; the method page and the risk screen '
+      'stay open', (tester) async {
+    await pump(tester, store: FakePurchasesGateway());
+    final router = GoRouter.of(
+      tester.element(find.byKey(const ValueKey('home-settings'))),
+    );
+    unawaitedPush(router, AppRoutes.risk);
+    await settle(tester);
+    expect(find.byType(PremiumLockCard), findsNothing);
+    await tapKey(tester, 'risk-insights');
+    expect(shown('premium-lock-insights'), isTrue);
+    expect(shown('insights-trigger'), isFalse);
+    expect(shown('insights-no-run'), isFalse);
+    await tapKey(tester, 'insights-method');
+    expect(shown('insights-method-page'), isTrue);
+    expect(find.byType(PremiumLockCard), findsNothing);
+    await back(tester);
+    await tapKey(tester, 'premium-lock-open-insights');
+    expect(find.byType(PremiumScreen), findsOneWidget);
+    await back(tester);
+    await back(tester);
+    await back(tester);
+
+    await openSettingsTile(tester, 'settings-health');
+    expect(shown('premium-lock-healthSync'), isTrue);
+    expect(shown('health-sleep'), isFalse);
+    expect(shown('health-write'), isFalse);
+    expect(shown('health-sync-now'), isFalse);
+    await tapKey(tester, 'premium-lock-open-healthSync');
+    expect(find.byType(PremiumScreen), findsOneWidget);
   });
 
   testWidgets('a change from the store applies at once', (tester) async {
@@ -258,6 +308,7 @@ void main() {
   ) async {
     await pump(tester);
     await openSettingsTile(tester, 'settings-premium');
+    await tester.scrollToKey('premium-unavailable');
     expect(shown('premium-unavailable'), isTrue);
     expect(shown('premium-restore'), isFalse);
     await back(tester);
@@ -270,6 +321,7 @@ void main() {
   ) async {
     await pump(tester, flavor: AppFlavor.dev);
     await openSettingsTile(tester, 'settings-premium');
+    await tester.scrollToKey('premium-dev-unlocked');
     expect(shown('premium-dev-unlocked'), isTrue);
     await back(tester);
     await tapKey(tester, 'settings-experiments');

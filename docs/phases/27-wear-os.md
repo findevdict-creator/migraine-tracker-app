@@ -2,6 +2,8 @@
 
 Branch: `27-feat-wear-os`, cut from `26-feat-home-widgets`.
 Requirement IDs: FR-16 (Wear OS).
+Since phase 41 this feature needs Premium; see
+`docs/phases/41-premium-tiers.md` for the lock and what stays free.
 
 ## What was done
 

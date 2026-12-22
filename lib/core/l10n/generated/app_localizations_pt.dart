@@ -1016,6 +1016,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhum app de saúde está disponível neste aparelho. Você pode pular esta etapa.';
 
   @override
+  String get onboardingHealthPremium =>
+      'A sincronização de dados de saúde vem com o Premium. Você pode ativá-la depois em Configurações > Dados de saúde.';
+
+  @override
   String get onboardingReminderTitle => 'Registro diário';
 
   @override
@@ -2088,6 +2092,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Abra o app no celular uma vez para conectar o relógio.';
 
   @override
+  String get watchLocked =>
+      'O app do relógio vem com o Premium. Abra Configurações > Premium no celular.';
+
+  @override
   String get routinesTitle => 'Rotinas de autocuidado';
 
   @override
@@ -2687,11 +2695,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get premiumIntro =>
-      'O Premium adiciona quatro extras. Todo o resto continua gratuito, sem limite de tempo.';
+      'O Premium adiciona os extras abaixo. Todo o resto continua gratuito, sem limite de tempo.';
 
   @override
   String get premiumFreeNote =>
-      'Sempre gratuito: registrar crises e registros diários, o tempo, o nível de risco, seus fatores, o registro de medicação e o relatório para o médico.';
+      'Sempre gratuito: registrar crises e registros diários, o tempo, seu nível de risco do dia com seus principais fatores, o registro de medicação, o relatório para o médico em PDF e CSV, questionários, rotinas, lembretes e o widget da tela inicial.';
 
   @override
   String get premiumFeatureShareLink => 'Link para o profissional de saúde';
@@ -2720,6 +2728,34 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get premiumFeatureBackupHint =>
       'Um backup criptografado que você pode restaurar em um celular novo.';
+
+  @override
+  String get premiumFeatureInsights => 'Seus fatores';
+
+  @override
+  String get premiumFeatureInsightsHint =>
+      'Quais fatores foram seguidos de crises no seu registro, com tamanhos de amostra, em comparação com sua taxa habitual.';
+
+  @override
+  String get premiumFeatureSelfAudit => 'Como o nível de risco se saiu';
+
+  @override
+  String get premiumFeatureSelfAuditHint =>
+      'Crises após dias Alto, dias Alto sem crise e a tendência por mês.';
+
+  @override
+  String get premiumFeatureHealthSync => 'Sincronização de dados de saúde';
+
+  @override
+  String get premiumFeatureHealthSyncHint =>
+      'Sono, frequência cardíaca, passos e ciclo do Apple Saúde ou Health Connect, e crises gravadas de volta.';
+
+  @override
+  String get premiumFeatureWatch => 'Apps de relógio';
+
+  @override
+  String get premiumFeatureWatchHint =>
+      'O nível de hoje no seu Apple Watch ou relógio Wear OS, e crises iniciadas e encerradas pelo pulso.';
 
   @override
   String get premiumActive => 'O Premium está ativo.';
@@ -2751,6 +2787,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String premiumOfferOther(String price) {
     return '$price';
   }
+
+  @override
+  String premiumOfferTrial(String offer, int days) {
+    return '$offer, os primeiros $days dias grátis';
+  }
+
+  @override
+  String get premiumTrialTerms =>
+      'Um teste grátis vira uma assinatura paga ao terminar, a menos que você cancele antes.';
 
   @override
   String get premiumRestore => 'Restaurar compras';
@@ -2821,12 +2866,24 @@ class AppLocalizationsPt extends AppLocalizations {
       'Você ainda pode restaurar ou excluir um backup que já tenha.';
 
   @override
+  String get premiumLockInsightsNote =>
+      'Seu nível de risco do dia e seus principais fatores continuam gratuitos na tela de risco.';
+
+  @override
+  String get premiumLockAuditNote =>
+      'O nível mostrado a cada dia continua sendo registrado, então o histórico completo estará aqui quando você assinar.';
+
+  @override
+  String get premiumLockHealthNote =>
+      'O que já foi importado fica nos seus registros diários. Desative um tipo para excluí-lo.';
+
+  @override
   String get premiumFactorsLocked =>
       'Partículas, ozônio e pólen vêm com o Premium.';
 
   @override
   String get settingsPremiumHint =>
-      'Link de compartilhamento, experimentos, fatores ampliados e backup';
+      'Seus fatores, dados de saúde, apps de relógio, link de compartilhamento, experimentos, fatores ampliados e backup';
 
   @override
   String get settingsPremiumActive => 'Ativo';

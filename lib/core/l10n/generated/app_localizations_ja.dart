@@ -981,6 +981,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'この端末で使えるヘルスケアアプリがありません。このステップはスキップできます。';
 
   @override
+  String get onboardingHealthPremium =>
+      '健康データの同期はPremiumの機能です。あとで設定 > 健康データからオンにできます。';
+
+  @override
   String get onboardingReminderTitle => '毎日のチェックイン';
 
   @override
@@ -2011,6 +2015,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get watchNoPhone => '時計を接続するには、スマートフォンでアプリを一度開いてください。';
 
   @override
+  String get watchLocked =>
+      'ウォッチアプリはPremiumの機能です。スマートフォンで設定 > Premiumを開いてください。';
+
+  @override
   String get routinesTitle => 'セルフケア';
 
   @override
@@ -2575,11 +2583,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get premiumTitle => 'Premium';
 
   @override
-  String get premiumIntro => 'Premiumでは4つの機能が追加されます。それ以外はすべて期限なしで無料です。';
+  String get premiumIntro => 'Premiumでは以下の機能が追加されます。それ以外はすべて期限なしで無料です。';
 
   @override
   String get premiumFreeNote =>
-      'ずっと無料：発作と毎日の記録、天気、リスクレベル、あなたの要因、服薬記録、医師向けレポート。';
+      'ずっと無料：発作と毎日の記録、天気、今日のリスクレベルとその主な要因、服薬記録、PDFとCSVの医師向けレポート、質問票、ルーティン、リマインダー、ホーム画面ウィジェット。';
 
   @override
   String get premiumFeatureShareLink => '医師に送るリンク';
@@ -2604,6 +2612,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get premiumFeatureBackupHint => '新しいスマートフォンに復元できる暗号化バックアップ。';
+
+  @override
+  String get premiumFeatureInsights => 'あなたの要因';
+
+  @override
+  String get premiumFeatureInsightsHint =>
+      '記録の中でどの要因の後に発作が続いたかを、件数とともに、いつもの割合と比べて示します。';
+
+  @override
+  String get premiumFeatureSelfAudit => 'リスクレベルの振り返り';
+
+  @override
+  String get premiumFeatureSelfAuditHint =>
+      '「高」の日の後に起きた発作、発作がなかった「高」の日、月ごとの推移。';
+
+  @override
+  String get premiumFeatureHealthSync => '健康データの同期';
+
+  @override
+  String get premiumFeatureHealthSyncHint =>
+      'Appleヘルスケアまたはヘルスコネクトからの睡眠、心拍数、歩数、周期と、発作の書き戻し。';
+
+  @override
+  String get premiumFeatureWatch => 'ウォッチアプリ';
+
+  @override
+  String get premiumFeatureWatchHint =>
+      'Apple WatchやWear OSウォッチで今日のレベルを確認し、手首から発作の開始と終了を記録できます。';
 
   @override
   String get premiumActive => 'Premiumが有効です。';
@@ -2635,6 +2671,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String premiumOfferOther(String price) {
     return '$price';
   }
+
+  @override
+  String premiumOfferTrial(String offer, int days) {
+    return '$offer、最初の$days日間は無料';
+  }
+
+  @override
+  String get premiumTrialTerms =>
+      '無料トライアルは終了時に有料サブスクリプションに移行します。それまでに解約すれば課金されません。';
 
   @override
   String get premiumRestore => '購入を復元';
@@ -2695,10 +2740,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get premiumLockBackupNote => '既存のバックアップは引き続き復元または削除できます。';
 
   @override
+  String get premiumLockInsightsNote => '今日のリスクレベルとその主な要因は、リスク画面で引き続き無料です。';
+
+  @override
+  String get premiumLockAuditNote => '毎日表示されたレベルは記録され続けるので、登録すれば全履歴をここで見られます。';
+
+  @override
+  String get premiumLockHealthNote => 'すでに取り込んだデータは毎日の記録に残ります。種類をオフにすると削除されます。';
+
+  @override
   String get premiumFactorsLocked => '粒子状物質、オゾン、花粉はPremiumの機能です。';
 
   @override
-  String get settingsPremiumHint => '共有リンク、試してみる、詳しい要因、バックアップ';
+  String get settingsPremiumHint =>
+      'あなたの要因、健康データ、ウォッチアプリ、共有リンク、試してみる、詳しい要因、バックアップ';
 
   @override
   String get settingsPremiumActive => '有効';

@@ -13,6 +13,7 @@ import 'package:migraine_tracker/features/health/data/health_source_impl.dart';
 import 'package:migraine_tracker/features/health/domain/health_entities.dart';
 import 'package:migraine_tracker/features/health/domain/health_repository.dart';
 import 'package:migraine_tracker/features/health/domain/health_source.dart';
+import 'package:migraine_tracker/features/premium/application/premium_controller.dart';
 
 /// Outcome of one import.
 @immutable
@@ -67,6 +68,10 @@ final healthSyncProvider = Provider<HealthSync>(HealthSync.new);
 /// Imports consented types, pre-fills check-ins from sleep, and feeds
 /// menstrual flow into cycle tracking. Writes headache events back when
 /// the person opted in.
+///
+/// Health sync needs Premium (phase 41). Without it nothing is turned on,
+/// imported or written back; what was imported earlier stays, and
+/// switching a type off still deletes it.
 class HealthSync {
   HealthSync(this._ref);
 
@@ -76,6 +81,8 @@ class HealthSync {
   HealthRepository get _repo => _ref.read(healthRepositoryProvider);
   SettingsRepository get _settings => _ref.read(settingsRepositoryProvider);
   DateTime get _now => _ref.read(clockProvider)();
+  bool get _allowed =>
+      _ref.read(premiumProvider).allows(PremiumFeature.healthSync);
 
   Future<HealthConsent> consent() async {
     final raw = await _settings.read<Map<String, dynamic>>(
@@ -91,6 +98,7 @@ class HealthSync {
   Future<bool> setConsent(HealthType type, {required bool allowed}) async {
     final current = await consent();
     if (allowed) {
+      if (!_allowed) return false;
       final granted = await _source.requestRead({type});
       if (!granted) return false;
       if (!current.any) await _source.requestHistory();
@@ -110,6 +118,7 @@ class HealthSync {
   }
 
   Future<bool> setWriteHeadaches({required bool enabled}) async {
+    if (enabled && !_allowed) return false;
     if (enabled && !await _source.requestWriteHeadache()) {
       await _settings.write(SettingsKeys.healthWriteHeadaches, false);
       return false;
@@ -121,7 +130,7 @@ class HealthSync {
   /// Imports everything new for each consented type, then derives.
   Future<HealthSyncResult> sync() async {
     final consent = await this.consent();
-    if (!consent.any) return const HealthSyncResult.nothing();
+    if (!consent.any || !_allowed) return const HealthSyncResult.nothing();
     final now = _now.toUtc();
     var imported = 0;
     try {
@@ -227,7 +236,7 @@ class HealthSync {
     if (end == null) return;
     final enabled =
         await _settings.read<bool>(SettingsKeys.healthWriteHeadaches) ?? false;
-    if (!enabled) return;
+    if (!enabled || !_allowed) return;
     await _source.writeHeadache(
       start: attack.startedAt,
       end: end,

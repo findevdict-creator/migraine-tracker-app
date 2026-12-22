@@ -16,6 +16,7 @@ import 'package:migraine_tracker/features/health/domain/health_entities.dart';
 import 'package:migraine_tracker/features/health/presentation/health_settings_screen.dart';
 import 'package:migraine_tracker/features/onboarding/application/onboarding_state.dart';
 import 'package:migraine_tracker/features/onboarding/presentation/level_explainer.dart';
+import 'package:migraine_tracker/features/premium/application/premium_controller.dart';
 import 'package:migraine_tracker/features/weather/application/weather_sync.dart';
 import 'package:migraine_tracker/features/weather/presentation/city_search_sheet.dart';
 import 'package:migraine_tracker/features/weather/presentation/environment_controller.dart';
@@ -238,6 +239,13 @@ class _HealthPage extends ConsumerWidget {
           Text(
             l10n.onboardingHealthUnavailable,
             key: const ValueKey('onboarding-health-unavailable'),
+          )
+        else if (!ref.watch(premiumProvider).allows(PremiumFeature.healthSync))
+          // No paywall during onboarding: the settings page carries the
+          // lock once the person has used the app.
+          Text(
+            l10n.onboardingHealthPremium,
+            key: const ValueKey('onboarding-health-premium'),
           )
         else
           for (final type in HealthType.values)

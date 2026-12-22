@@ -8,6 +8,8 @@ import 'package:migraine_tracker/core/widgets/widgets.dart';
 import 'package:migraine_tracker/features/health/application/health_sync.dart';
 import 'package:migraine_tracker/features/health/data/health_source_impl.dart';
 import 'package:migraine_tracker/features/health/domain/health_entities.dart';
+import 'package:migraine_tracker/features/premium/application/premium_controller.dart';
+import 'package:migraine_tracker/features/premium/presentation/premium_lock.dart';
 import 'package:migraine_tracker/features/weather/presentation/weather_text.dart';
 
 /// Whether a health store exists on this device.
@@ -16,7 +18,9 @@ final healthAvailableProvider = FutureProvider<bool>(
 );
 
 /// Health settings: one consent per type with a plain-language reason, the
-/// write-back switch, and a manual import.
+/// write-back switch, and a manual import. Without Premium (phase 41) the
+/// lock takes the place of the controls; a type or write-back that is
+/// already on can still be switched off, which deletes what was imported.
 class HealthSettingsScreen extends ConsumerStatefulWidget {
   const HealthSettingsScreen({super.key});
 
@@ -41,6 +45,9 @@ class _HealthSettingsScreenState extends ConsumerState<HealthSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final allowed = ref
+        .watch(premiumProvider)
+        .allows(PremiumFeature.healthSync);
     final available = ref.watch(healthAvailableProvider).value;
     final consent =
         ref.watch(healthConsentProvider).value ?? const HealthConsent.none();
@@ -70,70 +77,88 @@ class _HealthSettingsScreenState extends ConsumerState<HealthSettingsScreen> {
                 child: Text(l10n.healthUnavailable(storeName)),
               ),
             ),
-          const SizedBox(height: AppThemeTokens.space4),
-          SectionHeader(title: l10n.healthReadSection),
+          if (!allowed) ...[
+            const SizedBox(height: AppThemeTokens.space3),
+            PremiumLockCard(
+              feature: PremiumFeature.healthSync,
+              note: consent.any || writeBack
+                  ? l10n.premiumLockHealthNote
+                  : null,
+            ),
+          ],
+          if (allowed || consent.any) ...[
+            const SizedBox(height: AppThemeTokens.space4),
+            SectionHeader(title: l10n.healthReadSection),
+          ],
           for (final type in HealthType.values)
+            if (allowed || consent.allows(type))
+              SwitchListTile(
+                key: ValueKey('health-${type.name}'),
+                title: Text(healthTypeLabel(l10n, type)),
+                subtitle: Text(healthTypeReason(l10n, type)),
+                value: consent.allows(type),
+                onChanged: _busy || available == false
+                    ? null
+                    : (v) => _run(() async {
+                        final granted = await sync.setConsent(type, allowed: v);
+                        if (v && !granted && context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(l10n.healthDenied(storeName)),
+                            ),
+                          );
+                        }
+                      }),
+              ),
+          if (allowed || writeBack) ...[
+            const SizedBox(height: AppThemeTokens.space4),
+            SectionHeader(title: l10n.healthWriteSection),
             SwitchListTile(
-              key: ValueKey('health-${type.name}'),
-              title: Text(healthTypeLabel(l10n, type)),
-              subtitle: Text(healthTypeReason(l10n, type)),
-              value: consent.allows(type),
+              key: const ValueKey('health-write'),
+              title: Text(l10n.healthWriteHeadaches(storeName)),
+              subtitle: Text(l10n.healthWriteHeadachesHint),
+              value: writeBack,
               onChanged: _busy || available == false
                   ? null
-                  : (v) => _run(() async {
-                      final granted = await sync.setConsent(type, allowed: v);
-                      if (v && !granted && context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(l10n.healthDenied(storeName))),
-                        );
-                      }
-                    }),
+                  : (v) => _run(() => sync.setWriteHeadaches(enabled: v)),
             ),
-          const SizedBox(height: AppThemeTokens.space4),
-          SectionHeader(title: l10n.healthWriteSection),
-          SwitchListTile(
-            key: const ValueKey('health-write'),
-            title: Text(l10n.healthWriteHeadaches(storeName)),
-            subtitle: Text(l10n.healthWriteHeadachesHint),
-            value: writeBack,
-            onChanged: _busy || available == false
-                ? null
-                : (v) => _run(() => sync.setWriteHeadaches(enabled: v)),
-          ),
-          const SizedBox(height: AppThemeTokens.space4),
-          SectionHeader(title: l10n.healthImportSection),
-          ListTile(
-            key: const ValueKey('health-sync-now'),
-            leading: const Icon(Icons.sync),
-            title: Text(l10n.healthImportNow),
-            subtitle: Text(
-              lastImport == null
-                  ? l10n.healthImportNever
-                  : l10n.healthImportLast(
-                      forecastAge(
-                        l10n,
-                        ref.read(clockNowProvider).difference(lastImport),
+          ],
+          if (allowed) ...[
+            const SizedBox(height: AppThemeTokens.space4),
+            SectionHeader(title: l10n.healthImportSection),
+            ListTile(
+              key: const ValueKey('health-sync-now'),
+              leading: const Icon(Icons.sync),
+              title: Text(l10n.healthImportNow),
+              subtitle: Text(
+                lastImport == null
+                    ? l10n.healthImportNever
+                    : l10n.healthImportLast(
+                        forecastAge(
+                          l10n,
+                          ref.read(clockNowProvider).difference(lastImport),
+                        ),
                       ),
-                    ),
-              key: const ValueKey('health-last-import'),
-            ),
-            enabled: !_busy && consent.any,
-            onTap: () => _run(() async => _last = await sync.sync()),
-          ),
-          if (_last case final result?)
-            Padding(
-              padding: const EdgeInsets.only(top: AppThemeTokens.space2),
-              child: Text(
-                result.error != null
-                    ? l10n.healthImportFailed
-                    : l10n.healthImportResult(
-                        result.imported,
-                        result.prefilledDays,
-                      ),
-                key: const ValueKey('health-import-result'),
-                style: context.textStyles.bodyMedium,
+                key: const ValueKey('health-last-import'),
               ),
+              enabled: !_busy && consent.any,
+              onTap: () => _run(() async => _last = await sync.sync()),
             ),
+            if (_last case final result?)
+              Padding(
+                padding: const EdgeInsets.only(top: AppThemeTokens.space2),
+                child: Text(
+                  result.error != null
+                      ? l10n.healthImportFailed
+                      : l10n.healthImportResult(
+                          result.imported,
+                          result.prefilledDays,
+                        ),
+                  key: const ValueKey('health-import-result'),
+                  style: context.textStyles.bodyMedium,
+                ),
+              ),
+          ],
         ],
       ),
     );

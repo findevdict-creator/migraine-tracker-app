@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:migraine_tracker/app/bootstrap.dart';
 import 'package:migraine_tracker/config/app_config.dart';
 import 'package:migraine_tracker/core/db/app_database.dart' hide RiskDay;
 import 'package:migraine_tracker/core/db/database_provider.dart';
@@ -133,6 +134,9 @@ void main() {
   test('a failing gateway never breaks the refresh', () async {
     final container = ProviderContainer(
       overrides: [
+        appConfigProvider.overrideWithValue(
+          const AppConfig(flavor: AppFlavor.dev),
+        ),
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
         homeWidgetGatewayProvider.overrideWithValue(_ThrowingGateway()),

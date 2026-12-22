@@ -52,9 +52,12 @@ temporary link.
 is needed. If you want a backup, it is encrypted on your phone with a
 passphrase only you know.
 
-**Premium** adds a share link for your clinician, two-week experiments,
-extended environment factors and backup across phones. Everything else is
-free, with no time limit.
+**Premium** adds the full breakdown of your factors, a check on how the
+risk level has done, Apple Health or Health Connect sync, the watch app,
+a share link for your clinician, two-week experiments, extended environment
+factors and backup across phones. Everything else, including the doctor
+report, is free with no time limit. The yearly plan starts with a 7-day
+free trial.
 
 Aurawell offers general wellness information and is not a medical
 device. Talk to your clinician about your care and treatment.

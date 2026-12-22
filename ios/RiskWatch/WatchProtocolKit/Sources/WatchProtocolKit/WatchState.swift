@@ -41,6 +41,8 @@ public struct WatchState: Equatable {
     public let attack: WatchAttack?
     public let labels: [String: String]
     public let acks: [String]
+    /// True when the phone has no Premium, which the watch app needs.
+    public let locked: Bool
 
     public init(
         sentAt: Date,
@@ -53,7 +55,8 @@ public struct WatchState: Equatable {
         accentColor: UInt32? = nil,
         attack: WatchAttack? = nil,
         labels: [String: String] = [:],
-        acks: [String] = []
+        acks: [String] = [],
+        locked: Bool = false
     ) {
         self.sentAt = sentAt
         self.level = level
@@ -66,6 +69,7 @@ public struct WatchState: Equatable {
         self.attack = attack
         self.labels = labels
         self.acks = acks
+        self.locked = locked
     }
 
     public init?(json: [String: Any]?) {
@@ -88,7 +92,8 @@ public struct WatchState: Equatable {
             accentColor: argb(json["accentColor"]),
             attack: WatchAttack(json: json["attack"]),
             labels: labels,
-            acks: (json["acks"] as? [Any] ?? []).compactMap { $0 as? String })
+            acks: (json["acks"] as? [Any] ?? []).compactMap { $0 as? String },
+            locked: json["locked"] as? Bool ?? false)
     }
 
     public var json: [String: Any] {
@@ -105,6 +110,7 @@ public struct WatchState: Equatable {
         if let levelColor = levelColor { out["levelColor"] = Int64(levelColor) }
         if let accentColor = accentColor { out["accentColor"] = Int64(accentColor) }
         if let attack = attack { out["attack"] = attack.json }
+        if locked { out["locked"] = true }
         return out
     }
 }

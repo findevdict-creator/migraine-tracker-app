@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:migraine_tracker/config/app_config.dart';
 import 'package:migraine_tracker/core/db/app_database.dart'
     hide FactorWeight, RiskDay;
 import 'package:migraine_tracker/features/insights/presentation/insights_screen.dart';
+import 'package:migraine_tracker/features/premium/data/revenuecat_gateway.dart';
 import 'package:migraine_tracker/features/risk/data/risk_repository_impl.dart';
 import 'package:risk_model/risk_model.dart';
 
 import '../../support/pump_app.dart';
 import '../../support/test_database.dart';
+import '../premium/support/premium_fakes.dart';
 
 void main() {
   late AppDatabase db;
@@ -16,8 +19,15 @@ void main() {
   setUp(() => db = newTestDatabase());
   tearDown(() => db.close());
 
-  Future<void> open(WidgetTester tester) async {
-    await tester.pumpApp(database: db);
+  Future<void> open(WidgetTester tester, {bool premium = true}) async {
+    await tester.pumpApp(
+      database: db,
+      flavor: premium ? AppFlavor.dev : AppFlavor.staging,
+      overrides: [
+        if (!premium)
+          purchasesGatewayProvider.overrideWithValue(FakePurchasesGateway()),
+      ],
+    );
     await tester.tap(find.byKey(const ValueKey('home-settings')));
     await tester.pumpAndSettle();
     await tester.scrollToKey('settings-insights');
@@ -32,6 +42,26 @@ void main() {
         .widget<Text>(find.byKey(ValueKey('insights-$bucket-count')))
         .data!;
   }
+
+  testWidgets('without Premium the lists give way to the lock; the intro, '
+      'the method link and the disclaimer stay', (tester) async {
+    await open(tester, premium: false);
+    expect(find.byKey(const ValueKey('premium-lock-insights')), findsOneWidget);
+    expect(find.byKey(const ValueKey('insights-trigger')), findsNothing);
+    expect(find.byKey(const ValueKey('insights-not-enough')), findsNothing);
+    expect(find.byKey(const ValueKey('insights-no-run')), findsNothing);
+    expect(
+      find.text(
+        'Your daily risk level and its top factors stay free on the risk '
+        'screen.',
+      ),
+      findsOneWidget,
+    );
+    await tester.scrollToKey('insights-method');
+    await tester.tap(find.byKey(const ValueKey('insights-method')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('insights-method-page')), findsOneWidget);
+  });
 
   testWidgets('before any learning run everything is not enough data', (
     tester,

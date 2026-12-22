@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:migraine_tracker/app/router.dart';
+import 'package:migraine_tracker/config/app_config.dart';
 import 'package:migraine_tracker/core/db/app_database.dart';
 import 'package:migraine_tracker/core/db/database_provider.dart';
 import 'package:migraine_tracker/core/settings/settings_keys.dart';
@@ -15,10 +16,12 @@ import 'package:migraine_tracker/features/audit/application/self_audit_controlle
 import 'package:migraine_tracker/features/audit/data/functions_audit_gateway.dart';
 import 'package:migraine_tracker/features/audit/domain/audit_upload.dart';
 import 'package:migraine_tracker/features/audit/presentation/audit_screen.dart';
+import 'package:migraine_tracker/features/premium/data/revenuecat_gateway.dart';
 import 'package:migraine_tracker/features/weather/data/weather_sources.dart';
 
 import '../../support/pump_app.dart';
 import '../../support/test_database.dart';
+import '../premium/support/premium_fakes.dart';
 import '../weather/support/weather_fakes.dart';
 
 class FakeAuditGateway implements AuditGateway {
@@ -169,17 +172,23 @@ void main() {
   });
 
   group('screen', () {
-    Future<void> pump(WidgetTester tester) => tester.pumpApp(
-      database: db,
-      overrides: [
-        clockProvider.overrideWithValue(() => now),
-        auditGatewayProvider.overrideWithValue(gateway),
-        locationSourceProvider.overrideWithValue(FakeLocationSource(null)),
-        weatherSourceProvider.overrideWithValue(
-          FakeWeatherSource(null)..error = Exception('offline'),
-        ),
-      ],
-    );
+    Future<void> pump(WidgetTester tester, {bool premium = true}) =>
+        tester.pumpApp(
+          database: db,
+          flavor: premium ? AppFlavor.dev : AppFlavor.staging,
+          overrides: [
+            if (!premium)
+              purchasesGatewayProvider.overrideWithValue(
+                FakePurchasesGateway(),
+              ),
+            clockProvider.overrideWithValue(() => now),
+            auditGatewayProvider.overrideWithValue(gateway),
+            locationSourceProvider.overrideWithValue(FakeLocationSource(null)),
+            weatherSourceProvider.overrideWithValue(
+              FakeWeatherSource(null)..error = Exception('offline'),
+            ),
+          ],
+        );
 
     bool present(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
 
@@ -238,6 +247,24 @@ void main() {
       await tester.pumpAndSettle();
       expect(share().value, isTrue);
       expect(gateway.sent, hasLength(1));
+    });
+
+    testWidgets('from ten attacks without Premium: the settings entry '
+        'stays, the page shows the lock and nothing is counted or shared', (
+      tester,
+    ) async {
+      await tester.runAsync(seed);
+      await pump(tester, premium: false);
+      await openSettings(tester);
+      await tester.scrollToKey('settings-audit');
+      await tester.tap(find.byKey(const ValueKey('settings-audit')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AuditScreen), findsOneWidget);
+      expect(present('premium-lock-selfAudit'), isTrue);
+      expect(present('audit-not-yet'), isFalse);
+      expect(present('audit-hits'), isFalse);
+      expect(present('audit-share'), isFalse);
+      expect(gateway.sent, isEmpty);
     });
   });
 }

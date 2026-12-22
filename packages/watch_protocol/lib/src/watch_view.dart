@@ -62,6 +62,9 @@ class WatchView {
   /// Whether the phone has ever sent a state.
   bool get hasPhone => state != null;
 
+  /// Whether the phone said the watch app needs Premium.
+  bool get locked => state?.locked ?? false;
+
   /// Whether an attack is running.
   bool get running => attack != null;
 

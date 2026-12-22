@@ -111,6 +111,27 @@ void main() {
       expect(back.attack.hashCode, state.attack.hashCode);
       expect(back.labels, state.labels);
       expect(back.acks, ['a', 'b']);
+      expect(back.locked, isFalse);
+      expect(state.toJson().containsKey('locked'), isFalse);
+    });
+
+    test('locked is sent only when true and read as false when absent', () {
+      final locked = WatchState(sentAt: t0, locked: true);
+      expect(locked.toJson()['locked'], isTrue);
+      final back = WatchState.fromJson(
+        WatchWire.unwrap(WatchWire.wrap(locked.toJson())),
+      )!;
+      expect(back.locked, isTrue);
+      expect(WatchView.of(back, const CommandQueue()).locked, isTrue);
+      expect(
+        WatchState.fromJson({'sentAt': t0.toIso8601String()})!.locked,
+        isFalse,
+      );
+      expect(
+        WatchState.fromJson({'sentAt': t0.toIso8601String(), 'locked': 'yes'})!
+            .locked,
+        isFalse,
+      );
     });
 
     test('tolerates missing and wrong-typed fields', () {

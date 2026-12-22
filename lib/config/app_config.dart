@@ -411,11 +411,30 @@ abstract final class AppShareLinks {
   }
 }
 
-/// What Premium unlocks (phase 35, FR-27). Anything not listed here is free
-/// for good: logging, the weather feed, the risk level, insights, the
-/// medication log and the doctor report never ask for a subscription and
-/// never run out.
-enum PremiumFeature { shareLink, experiments, extendedFactors, backup }
+/// What Premium unlocks (phase 35, FR-27; widened in phase 41). Anything
+/// not listed here is free for good: logging, the weather feed, the daily
+/// risk level with its top factors, the medication log, the doctor report
+/// as PDF and CSV, questionnaires, routines, notifications and the risk
+/// widget never ask for a subscription and never run out.
+enum PremiumFeature {
+  shareLink,
+  experiments,
+  extendedFactors,
+  backup,
+
+  /// The per-factor breakdown and history on "Your factors" (phase 20).
+  /// The risk level and the top factors of each day stay free.
+  insights,
+
+  /// The accuracy self-audit page (phase 36).
+  selfAudit,
+
+  /// Apple Health and Health Connect import and write-back (phase 14).
+  healthSync,
+
+  /// The Wear OS and Apple Watch companions (phases 27 and 28).
+  watch,
+}
 
 /// Premium tier (phase 35, FR-27), sold as store subscriptions through
 /// RevenueCat. The SDK keys are [AppEnv.revenueCatApiKeyAndroid] and
@@ -429,6 +448,10 @@ abstract final class AppPremium {
     PremiumFeature.experiments,
     PremiumFeature.extendedFactors,
     PremiumFeature.backup,
+    PremiumFeature.insights,
+    PremiumFeature.selfAudit,
+    PremiumFeature.healthSync,
+    PremiumFeature.watch,
   };
 
   /// RevenueCat entitlement. Must match the dashboard and
@@ -437,7 +460,9 @@ abstract final class AppPremium {
 
   /// RevenueCat offering shown on the paywall. Empty uses the offering
   /// marked current in the dashboard. Prices always come from the store;
-  /// FR-27 targets about 2.99 a month and 19.99 a year.
+  /// FR-27 targets about 2.99 a month and 19.99 a year, with a 7-day free
+  /// trial on the yearly plan (set up in the stores, phase 41). The paywall
+  /// shows a trial only when the store reports one.
   static const String offeringId = '';
 
   /// Rows of the environment factors card that count as extended factors.

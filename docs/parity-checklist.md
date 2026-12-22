@@ -45,6 +45,7 @@ feature PR adds its row.
 | 38 | TalkBack and VoiceOver walk through starting, filling in and ending an attack and a check-in; largest text on Home, attack and check-in with nothing cut off; Settings > Reduce motion and the phone setting each stop transitions | [ ] | [ ] | Real devices with screen readers |
 | 39 | Release builds: the Play internal build installs over nothing and over the last staging build without losing the database key; the Wear OS bundle installs from the `wear:internal` track; the TestFlight build installs with the widget and watch app; launcher icon and name correct on both home screens; the privacy report in Xcode lists the manifest's data types | [ ] | [ ] | Needs the store accounts and secrets (docs/release/README.md) |
 | 40 | The launcher shows the Aurawell mark with the name `Aurawell` (dev builds `Aurawell (dev)`); the home widget's start button opens the app over the `aurawell://` scheme; share links and the doctor report carry the Aurawell name. | | | |
+| 41 | Without a subscription Your factors, Health data and the self-audit show the lock while the risk screen and the doctor report open; the watch shows the Premium note with no start button; the yearly button shows "first 7 days free" on a fresh sandbox account and the plain price on one that used it; after a lapse a health type left on can still be switched off | [ ] | [ ] | Needs the trial offers in both stores (CONFIGURATION item 15) |
 
 ## Sign-off for 1.0.0
 

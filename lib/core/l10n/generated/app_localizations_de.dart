@@ -1021,6 +1021,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Auf diesem Gerät ist keine Gesundheits-App verfügbar. Du kannst diesen Schritt überspringen.';
 
   @override
+  String get onboardingHealthPremium =>
+      'Der Abgleich mit Gesundheitsdaten gehört zu Premium. Du kannst ihn später unter Einstellungen > Gesundheitsdaten einschalten.';
+
+  @override
   String get onboardingReminderTitle => 'Täglicher Check-in';
 
   @override
@@ -2097,6 +2101,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Öffne die App einmal auf deinem Telefon, um die Uhr zu verbinden.';
 
   @override
+  String get watchLocked =>
+      'Die Uhren-App gehört zu Premium. Öffne auf deinem Telefon Einstellungen > Premium.';
+
+  @override
   String get routinesTitle => 'Routinen zur Selbstfürsorge';
 
   @override
@@ -2700,11 +2708,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get premiumIntro =>
-      'Premium bietet vier Extras. Alles andere bleibt kostenlos, ohne Zeitlimit.';
+      'Premium bietet die Extras unten. Alles andere bleibt kostenlos, ohne Zeitlimit.';
 
   @override
   String get premiumFreeNote =>
-      'Immer kostenlos: Attacken und Tageseinträge erfassen, das Wetter, die Risikostufe, deine Faktoren, das Medikamentenprotokoll und der Arztbericht.';
+      'Immer kostenlos: Attacken und Tageseinträge erfassen, das Wetter, deine tägliche Risikostufe mit ihren wichtigsten Faktoren, das Medikamentenprotokoll, der Arztbericht als PDF und CSV, Fragebögen, Routinen, Erinnerungen und das Widget auf dem Startbildschirm.';
 
   @override
   String get premiumFeatureShareLink => 'Link für die Ärztin oder den Arzt';
@@ -2733,6 +2741,35 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get premiumFeatureBackupHint =>
       'Ein verschlüsseltes Backup, das du auf einem neuen Handy wiederherstellen kannst.';
+
+  @override
+  String get premiumFeatureInsights => 'Deine Faktoren';
+
+  @override
+  String get premiumFeatureInsightsHint =>
+      'Auf welche Faktoren in deinem Protokoll Attacken folgten, mit Stichprobengrößen, verglichen mit deiner üblichen Rate.';
+
+  @override
+  String get premiumFeatureSelfAudit =>
+      'Wie sich die Risikostufe geschlagen hat';
+
+  @override
+  String get premiumFeatureSelfAuditHint =>
+      'Attacken nach Hoch-Tagen, Hoch-Tage ohne Attacke und der Verlauf nach Monat.';
+
+  @override
+  String get premiumFeatureHealthSync => 'Abgleich mit Gesundheitsdaten';
+
+  @override
+  String get premiumFeatureHealthSyncHint =>
+      'Schlaf, Herzfrequenz, Schritte und Zyklus aus Apple Health oder Health Connect, und Attacken zurückgeschrieben.';
+
+  @override
+  String get premiumFeatureWatch => 'Uhren-Apps';
+
+  @override
+  String get premiumFeatureWatchHint =>
+      'Die heutige Stufe auf deiner Apple Watch oder Wear-OS-Uhr, und Attacken vom Handgelenk aus starten und beenden.';
 
   @override
   String get premiumActive => 'Premium ist aktiv.';
@@ -2764,6 +2801,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String premiumOfferOther(String price) {
     return '$price';
   }
+
+  @override
+  String premiumOfferTrial(String offer, int days) {
+    return '$offer, die ersten $days Tage kostenlos';
+  }
+
+  @override
+  String get premiumTrialTerms =>
+      'Eine kostenlose Testphase wird am Ende zu einem bezahlten Abo, wenn du nicht vorher kündigst.';
 
   @override
   String get premiumRestore => 'Käufe wiederherstellen';
@@ -2834,12 +2880,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein vorhandenes Backup kannst du weiterhin wiederherstellen oder löschen.';
 
   @override
+  String get premiumLockInsightsNote =>
+      'Deine tägliche Risikostufe und ihre wichtigsten Faktoren bleiben auf dem Risikobildschirm kostenlos.';
+
+  @override
+  String get premiumLockAuditNote =>
+      'Die täglich angezeigte Stufe wird weiter aufgezeichnet, sodass der gesamte Verlauf hier ist, wenn du abonnierst.';
+
+  @override
+  String get premiumLockHealthNote =>
+      'Bereits importierte Daten bleiben in deinen Tageseinträgen. Schalte einen Typ aus, um sie zu löschen.';
+
+  @override
   String get premiumFactorsLocked =>
       'Feinstaub, Ozon und Pollen sind Teil von Premium.';
 
   @override
   String get settingsPremiumHint =>
-      'Freigabelink, Experimente, erweiterte Faktoren und Backup';
+      'Deine Faktoren, Gesundheitsdaten, Uhren-Apps, Freigabelink, Experimente, erweiterte Faktoren und Backup';
 
   @override
   String get settingsPremiumActive => 'Aktiv';

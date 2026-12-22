@@ -104,6 +104,27 @@ void main() {
     expect(find.text('Start attack'), findsOneWidget);
   });
 
+  testWear('a locked state from the phone shows the Premium note and '
+      'hides the level and the controls', (tester) async {
+    await pumpWear(tester, stored: phoneState());
+    await controller.receive(
+      WatchWire.wrap(
+        WatchState(
+          sentAt: now.toUtc().add(const Duration(minutes: 1)),
+          labels: const {WatchLabels.locked: 'Needs Premium on the phone.'},
+          locked: true,
+        ).toJson(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('wear-locked')), findsOneWidget);
+    expect(find.text('Needs Premium on the phone.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('wear-level')), findsNothing);
+    expect(find.byKey(const ValueKey('wear-start')), findsNothing);
+    expect(find.byKey(const ValueKey('wear-stop')), findsNothing);
+    expect(store.state!.locked, isTrue);
+  });
+
   testWear('shows the level from the phone and updates the tile', (
     tester,
   ) async {
